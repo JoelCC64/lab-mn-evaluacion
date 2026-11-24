@@ -36,11 +36,11 @@ test('cronogramas A y B: P1 en la semana 2 (A) o 4 (B); T1 en la 4 (A) o 2 (B)',
 
 test('las sesiones perdidas coinciden con el Anexo H.3', () => {
   const esperado = {
-    GR2QB: ['T2', 'P5'], GR9EB: ['T2', 'P5'], GR3MB: ['T2', 'P5'],
+    GR2QB: ['T2', 'P4', 'P5'], GR9EB: ['T2', 'P4', 'P5'], GR3MB: ['T2', 'P5'],
     GR1AA: ['T2'], GR4EB: ['T2'],
     GR6CD: [], GR7SA: [],
-    GR7EB: [],
-    GR3QA: ['T6'],
+    GR7EB: ['P4'],
+    GR3QA: ['T4', 'T6'],
     GR1QA: ['P6'],
   };
   for (const curso of cfg.cursos) {
@@ -57,6 +57,38 @@ test('motivos de los feriados', () => {
   assert.equal(motivoSinClase(cfg, '2026-10-14', cfg.cursoPorId.GR7EB), null);
   assert.equal(motivoSinClase(cfg, '2026-10-14', cfg.cursoPorId.GR7SA), null);
   assert.equal(motivoSinClase(cfg, '2026-12-30', cfg.cursoPorId.GR7SA), 'Receso');
+});
+
+test('Semana Politécnica (23–27 nov): solo hay clases de 07:00–09:00 y 14:00–16:00, también el lunes', () => {
+  const conClase = ['GR3MB', 'GR1AA', 'GR4EB', 'GR6CD', 'GR7SA', 'GR1QA'];
+  for (const curso of cfg.cursos) {
+    const e = eventosDe(curso.paralelo).find((x) => x.semana === 9 && x.sesion);
+    assert.equal(e.estado, conClase.includes(curso.paralelo) ? 'normal' : 'feriado', curso.paralelo);
+    if (e.estado === 'feriado') assert.equal(e.motivo, 'Semana Politécnica', curso.paralelo);
+  }
+  assert.equal(motivoSinClase(cfg, '2026-11-20', cfg.cursoPorId.GR7EB), null);
+  assert.equal(motivoSinClase(cfg, '2026-11-30', cfg.cursoPorId.GR2QB), null);
+});
+
+test('GR1AA (A-SQI): taller complementario sin nota en la semana 9 y lo demás corrido una semana; GR6CD no cambia', () => {
+  const eventos = eventosDe('GR1AA');
+  const comp = eventos.find((e) => e.codigo === 'COMPLEMENTARIO');
+  assert.deepEqual([comp.fecha, comp.semana, comp.sesion, comp.con_nota, comp.estado], ['2026-11-24', 9, true, false, 'normal']);
+  // Reemplaza a una práctica del 2.º bimestre: las décimas que se den ahí no cambian la nota del 1.º, ya enviada.
+  assert.equal(comp.bimestre, 2);
+  const fechas = Object.fromEntries(eventos.filter((e) => e.sesion && e.semana >= 10).map((e) => [e.codigo, e.fecha]));
+  assert.deepEqual(fechas, {
+    P4: '2026-12-01', T4: '2026-12-08', P5: '2026-12-15', T5: '2026-12-22', P6: '2027-01-05', T6: '2027-01-12', P7: '2027-01-19', T7: '2027-01-26',
+  });
+  assert.equal(eventos.find((e) => e.codigo === 'TC4').semana, 10);
+  assert.ok(!eventos.some((e) => e.codigo === 'REVISION'), 'la revisión de notas cede su semana');
+  assert.ok(eventos.every((e) => e.fecha <= cfg.semestre.ultimo_dia_clases));
+  // El orden de las columnas del Excel no cambia.
+  assert.deepEqual(eventos.filter((e) => e.con_nota && e.bimestre === 2 && e.tipo !== 'plic').map((e) => e.codigo),
+    ['P4', 'TC4', 'T4', 'P5', 'TC5', 'T5', 'P6', 'T6', 'P7', 'TC7', 'T7']);
+  const otro = eventosDe('GR6CD');
+  assert.deepEqual(['T4', 'P4', 'P7'].map((c) => otro.find((e) => e.codigo === c).fecha), ['2026-11-25', '2026-12-02', '2027-01-13']);
+  assert.ok(cfg.cursos.filter((c) => c.paralelo !== 'GR1AA').every((c) => !eventosDe(c.paralelo).some((e) => e.codigo === 'COMPLEMENTARIO')));
 });
 
 test('el TC sigue a su práctica: si la práctica se pierde, el TC tampoco cuenta', () => {

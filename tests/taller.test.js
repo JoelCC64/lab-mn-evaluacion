@@ -161,9 +161,12 @@ test('retroalimentación del T1: los grupos de P1 con su rúbrica, etiquetas, no
 });
 
 test('la retroalimentación salta la práctica perdida por feriado y usa la anterior que sí se hizo', async () => {
-  const c = await curso('GR2QB');
+  // GR2QB pierde P4 (Semana Politécnica) y P5 (Fundación de Quito): la retro del T5 es de la P3.
+  const dos = await curso('GR2QB');
+  assert.equal(practicaAnterior((await dos.cargar()).ctx, dos.evento('T5')).codigo, 'P3', 'P4 y P5 se perdieron');
+  const c = await curso('GR3MB');
   const { ctx } = await c.cargar();
-  // GR2QB pierde P5 (Fundación de Quito): la retro del T5 se arma con la última práctica que sí se hizo.
+  // GR3MB pierde P5 (Fundación de Quito): la retro del T5 se arma con la última práctica que sí se hizo.
   const t6 = c.evento('T6');
   assert.equal(c.evento('P5').estado, 'feriado');
   assert.equal(practicaAnterior(ctx, t6).codigo, 'P6');

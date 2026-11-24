@@ -1213,17 +1213,19 @@ Cada TC suma 10 puntos y se registra pregunta por pregunta. En cada pregunta:
 | 6 | 02/11–06/11 | T2 (aula) | T2 (aula) | P2 (lab) | P2 + TC2 (lab) |
 | 7 | 09/11–13/11 | P3 (lab) | P3 + TC3 (lab) | T3 (aula) | T3 (aula) |
 | 8 | 16/11–20/11 | T3 (aula) | T3 (aula) | P3 (lab) | P3 + TC3 (lab) |
-| 9 | 23/11–27/11 | P4 (lab) | P4 + TC4 (lab) | T4 (aula) | T4 (aula) |
-| 10 | 30/11–04/12 | T4 (aula) | T4 (aula) | P4 (lab) | P4 + TC4 (lab) |
-| 11 | 07/12–11/12 | P5 (lab) | P5 + TC5 (lab) | T5 (aula) | T5 (aula) |
-| 12 | 14/12–18/12 | T5 (aula) | T5 (aula) | P5 (lab) | P5 + TC5 (lab) |
-| 13 | 21/12–25/12 | P6 (lab) | P6 + TC6 sin nota (lab) | T6 (aula) | T6 (aula) |
+| 9 | 23/11–27/11 | P4 (lab) | Taller complementario, sin nota (lab) | T4 (aula) | T4 (aula) |
+| 10 | 30/11–04/12 | T4 (aula) | P4 + TC4 (lab) | P4 (lab) | P4 + TC4 (lab) |
+| 11 | 07/12–11/12 | P5 (lab) | T4 (aula) | T5 (aula) | T5 (aula) |
+| 12 | 14/12–18/12 | T5 (aula) | P5 + TC5 (lab) | P5 (lab) | P5 + TC5 (lab) |
+| 13 | 21/12–25/12 | P6 (lab) | T5 (aula) | T6 (aula) | T6 (aula) |
 | 14 | 28/12–01/01 | Receso | Receso | Receso | Receso |
-| 15 | 04/01–08/01 | T6 (aula) | T6 (aula) | P6 (lab) | P6 + TC6 sin nota (lab) |
-| 16 | 11/01–15/01 | P7 (lab) | P7 + presentación grupal + TC7 (lab) | T7 (aula) | P7 + presentación grupal + TC7 (aula) |
-| 17 | 18/01–22/01 | T7 (aula); PLIC | T7 (aula); PLIC | P7 (lab); PLIC | T7 (lab); PLIC |
-| 18 | 25/01–29/01 | Revisión de notas (lab) | Revisión de notas (lab) | Revisión de notas (aula) | Revisión de notas (aula) |
+| 15 | 04/01–08/01 | T6 (aula) | P6 + TC6 sin nota (lab) | P6 (lab) | P6 + TC6 sin nota (lab) |
+| 16 | 11/01–15/01 | P7 (lab) | T6 (aula) | T7 (aula) | P7 + presentación grupal + TC7 (aula) |
+| 17 | 18/01–22/01 | T7 (aula); PLIC | P7 + presentación grupal + TC7 (lab); PLIC | P7 (lab); PLIC | T7 (lab); PLIC |
+| 18 | 25/01–29/01 | Revisión de notas (lab) | T7 (aula) | Revisión de notas (aula) | Revisión de notas (aula) |
 | 19 | 01/02–05/02 | Sin clases | Sin clases | Sin clases | Sin clases |
+
+Desde la semana 9, A · SQI va corrido una semana (23-nov-2026): por la Semana Politécnica dicta un taller complementario en lugar de la P4, para no adelantarse a otros cursos, y cede la semana de revisión de notas.
 
 Nombres de las actividades:
 - **Prácticas Clásica:** P1 Errores en las medidas · P2 Velocidad media y MRUV · P3 Poleas y polipastos · P4 Segunda ley de Newton · P5 Trabajo y energía · P6 Impulso y momento lineal · P7 MAS.
@@ -1237,6 +1239,7 @@ Nombres de las actividades:
 | Vie 09/10 (sem. 2) | Independencia de Guayaquil | Ninguno | — |
 | (antes: 13–16/10, sem. 3) | La Integración Politécnica quedó suspendida hasta nuevo aviso (11-oct-2026): las clases se mantienen | Ninguno | — |
 | Lun 02/11 y mar 03/11 (sem. 6) | Día de los Difuntos; Independencia de Cuenca | GR2QB, GR9EB, GR3MB, GR1AA y GR4EB | T2 |
+| Lun 23 a vie 27/11 (sem. 9) | Semana Politécnica: solo hay clases de 07:00–09:00 y 14:00–16:00 | GR2QB, GR9EB, GR7EB y GR3QA | P4 (GR2QB, GR9EB y GR7EB); T4 (GR3QA) |
 | Lun 07/12 (sem. 11) | Fundación de Quito | GR2QB, GR9EB y GR3MB | P5 |
 | Jue 24/12 y vie 25/12 (sem. 13) | Navidad | GR1QA y GR3QA | P6 (GR1QA); T6 (GR3QA) |
 

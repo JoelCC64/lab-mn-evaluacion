@@ -28,7 +28,7 @@ function trabajoCalificado(ctx, evento) {
 }
 
 export function nombreEvento(evento) {
-  const soloTitulo = ['INTRO', 'REFUERZO', 'REVISION'].includes(evento.codigo) || evento.titulo.startsWith(evento.codigo);
+  const soloTitulo = ['INTRO', 'REFUERZO', 'REVISION', 'COMPLEMENTARIO'].includes(evento.codigo) || evento.titulo.startsWith(evento.codigo);
   return soloTitulo ? evento.titulo : `${evento.codigo} · ${evento.titulo}`;
 }
 

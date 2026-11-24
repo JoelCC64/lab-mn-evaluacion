@@ -2,7 +2,7 @@
 // Guarda todos los archivos de la app para que funcione sin conexión.
 // En localhost usa primero la red (desarrollo); publicada, usa primero lo guardado (rápido y sin conexión).
 
-const VERSION = '0.12.36-b0248267dc';
+const VERSION = '0.12.37-bea678f064';
 const CACHE = `lab-mn-${VERSION}`;
 const ARCHIVOS = [
   "./",

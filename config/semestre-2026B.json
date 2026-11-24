@@ -7,6 +7,8 @@
     { "fecha": "2026-10-09", "motivo": "Independencia de Guayaquil" },
     { "fecha": "2026-11-02", "motivo": "Día de los Difuntos" },
     { "fecha": "2026-11-03", "motivo": "Independencia de Cuenca" },
+    { "desde": "2026-11-23", "hasta": "2026-11-27", "motivo": "Semana Politécnica",
+      "franjas_con_clase": ["07:00-09:00", "14:00-16:00"] },
     { "fecha": "2026-12-07", "motivo": "Fundación de Quito" },
     { "fecha": "2026-12-24", "motivo": "Navidad" },
     { "fecha": "2026-12-25", "motivo": "Navidad" }

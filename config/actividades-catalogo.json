@@ -2,6 +2,7 @@
   "INTRO":    { "tipo": "sin_nota", "titulo": { "TRAD": "Introducción", "SQI": "Introducción y creación de grupos" } },
   "REFUERZO": { "tipo": "sin_nota", "titulo": "Refuerzo de errores" },
   "REVISION": { "tipo": "sin_nota", "titulo": "Revisión de notas" },
+  "COMPLEMENTARIO": { "tipo": "sin_nota", "titulo": "Taller complementario: movimiento rotacional", "bimestre": 2 },
 
   "P1": { "tipo": "practica", "titulo": { "TRAD": "Errores en las medidas", "SQI": "Introducción" } },
   "P2": { "tipo": "practica", "titulo": { "TRAD": "Velocidad media y MRUV", "SQI": "Introducción a la comprobación de modelos" } },

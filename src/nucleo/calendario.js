@@ -73,7 +73,7 @@ export function generarEventos(cfg, curso, cambios = []) {
         sesion: TIPOS_SESION.includes(cat.tipo),
         con_nota: cat.tipo !== 'sin_nota' && !cat.sin_nota,
         bimestre: cat.tipo === 'sin_nota'
-          ? (fecha <= cfg.semestre.fin_bimestre_1 ? 1 : 2)
+          ? (cat.bimestre ?? (fecha <= cfg.semestre.fin_bimestre_1 ? 1 : 2))
           : bimestreDeActividad(cfg, codigo, curso.metodologia),
         practica: cat.practica ? `${curso.paralelo}:${cat.practica}` : null,
         config: configActividad(cfg, codigo, curso.metodologia)?.id ?? null,

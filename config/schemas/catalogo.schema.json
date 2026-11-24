@@ -19,7 +19,8 @@
         ]
       },
       "practica": { "$ref": "comun.schema.json#/$defs/codigo_actividad" },
-      "sin_nota": { "type": "boolean" }
+      "sin_nota": { "type": "boolean" },
+      "bimestre": { "enum": [1, 2], "description": "Solo en sesiones sin nota: su bimestre; sin él, sale de la fecha (fin_bimestre_1)." }
     },
     "if": { "properties": { "tipo": { "const": "trabajo_casa" } } },
     "then": { "required": ["practica"] }
