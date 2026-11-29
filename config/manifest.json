@@ -1,6 +1,6 @@
 {
   "aviso": "Generado por «npm run config». No editar a mano.",
-  "version": "b39f70a4987b",
+  "version": "2143521fa820",
   "semestre": "semestre-2026B.json",
   "cursos": "cursos-2026B.json",
   "catalogo": "actividades-catalogo.json",
@@ -23,6 +23,7 @@
     "actividades/P2-TRAD.json",
     "actividades/P3-SQI.json",
     "actividades/P3-TRAD.json",
+    "actividades/P4-SQI.json",
     "actividades/P4-TRAD.json",
     "actividades/T1.json",
     "actividades/T2.json",

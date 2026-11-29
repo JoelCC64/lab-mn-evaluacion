@@ -1,0 +1,280 @@
+{
+  "id": "P4-SQI",
+  "codigo": "P4",
+  "fuente": "Guía P4 SQI «Comprobación y ampliación de modelos» (aula virtual, Tema 4 SQI, 27-nov-2026); aspectos de la Tabla 6 del reglamento SQI (sqi/aspectos-por-practica.json); los cinco criterios de la guía (variables, recolección de datos, reflexión, interpretación y presentación) van como indicadores; preguntas del control propuestas (29-nov-2026)",
+  "tipo": "practica",
+  "metodologia": "SQI",
+  "bimestre": 2,
+  "unidad_calificacion": "grupo",
+  "individual": [
+    "control_oral_sin_nota"
+  ],
+  "asistencia": "pase_final_por_grupo",
+  "cierre": [
+    "trabajo_firmado"
+  ],
+  "penalizacion_total": "equipo_no_ordenado",
+  "aspectos_aplicables": [
+    "resp_pred_plan",
+    "ejec_registro",
+    "analisis"
+  ],
+  "indicadores": {
+    "resp_pred_plan": [
+      "Variables: decide qué medir (fuerza y elongación) y qué controlar (el mismo resorte, el punto de referencia x₀, la dirección del estiramiento), y lo justifica",
+      "Recolección de datos: planifica el rango, el paso y las repeticiones, e indica cómo reducirá las fuentes de incertidumbre",
+      "Respeta el límite de estiramiento que indica el instructor",
+      "Propone (sin realizarlo) otro sistema o un supuesto de la ley de Hooke por probar, con una pregunta motivada por sus resultados"
+    ],
+    "ejec_registro": [
+      "Prueba el sistema de un solo resorte: registra x₀, la elongación y la fuerza con unidades e incertidumbres",
+      "Mide al estirar y al relajar el resorte en las mismas posiciones",
+      "Reflexión: grafica a medida que mide y mejora el método sobre la marcha, justificando el cambio con datos",
+      "Anota en el cuaderno los cambios del método y por qué los hizo"
+    ],
+    "analisis": [
+      "Actividad I: analiza los datos de la Tabla 4.2 (ajuste lineal, residuos frente a incertidumbres, estirar frente a relajar) y responde qué debería hacer el experimentador a continuación",
+      "Obtiene k de la pendiente de F frente a Δx, con su incertidumbre",
+      "Interpretación: juzga si la ley de Hooke describe sus datos con los residuos y las incertidumbres, y considera más de una interpretación razonable",
+      "Presentación: las conclusiones coinciden con la pregunta y con los datos, aunque la pregunta haya cambiado durante la investigación"
+    ]
+  },
+  "etiquetas": [
+    {
+      "id": "variables_justificadas",
+      "aspecto": "resp_pred_plan",
+      "signo": "+",
+      "texto": "Decide qué medir y qué controlar, y lo justifica"
+    },
+    {
+      "id": "sin_control_variables",
+      "aspecto": "resp_pred_plan",
+      "signo": "-",
+      "texto": "No dice qué variables controla (mismo resorte, mismo x₀, misma dirección)"
+    },
+    {
+      "id": "plan_sin_rango",
+      "aspecto": "resp_pred_plan",
+      "signo": "-",
+      "texto": "No planifica el rango, el paso ni las repeticiones"
+    },
+    {
+      "id": "propuesta_motivada",
+      "aspecto": "resp_pred_plan",
+      "signo": "+",
+      "texto": "Propone un sistema o supuesto nuevo motivado por sus resultados"
+    },
+    {
+      "id": "propuesta_vaga",
+      "aspecto": "resp_pred_plan",
+      "signo": "-",
+      "texto": "Propone otro sistema o supuesto sin una pregunta comprobable"
+    },
+    {
+      "id": "registro_completo",
+      "aspecto": "ejec_registro",
+      "signo": "+",
+      "texto": "Registra fuerza y elongación con unidades e incertidumbres"
+    },
+    {
+      "id": "sin_x0",
+      "aspecto": "ejec_registro",
+      "signo": "-",
+      "texto": "No registra x₀ ni cómo midió la elongación"
+    },
+    {
+      "id": "sin_incertidumbre",
+      "aspecto": "ejec_registro",
+      "signo": "-",
+      "texto": "No registra la incertidumbre de la fuerza o de la elongación"
+    },
+    {
+      "id": "solo_estirar",
+      "aspecto": "ejec_registro",
+      "signo": "-",
+      "texto": "Mide solo al estirar, no al relajar"
+    },
+    {
+      "id": "mejora_sobre_marcha",
+      "aspecto": "ejec_registro",
+      "signo": "+",
+      "texto": "Mejora el método sobre la marcha y lo justifica con datos"
+    },
+    {
+      "id": "sin_grafica_en_vivo",
+      "aspecto": "ejec_registro",
+      "signo": "-",
+      "texto": "No grafica mientras mide ni revisa el método con los datos"
+    },
+    {
+      "id": "residuos_vs_incertidumbre",
+      "aspecto": "analisis",
+      "signo": "+",
+      "texto": "Juzga el modelo comparando los residuos con las incertidumbres"
+    },
+    {
+      "id": "compara_estirar_relajar",
+      "aspecto": "analisis",
+      "signo": "+",
+      "texto": "Compara estirar y relajar en las mismas posiciones"
+    },
+    {
+      "id": "solo_pendiente",
+      "aspecto": "analisis",
+      "signo": "-",
+      "texto": "Calcula k sin juzgar si el modelo describe los datos"
+    },
+    {
+      "id": "ignora_actividad_1",
+      "aspecto": "analisis",
+      "signo": "-",
+      "texto": "No analiza la Tabla 4.2 ni dice qué debería hacer el experimentador"
+    },
+    {
+      "id": "una_sola_interpretacion",
+      "aspecto": "analisis",
+      "signo": "-",
+      "texto": "Da una sola interpretación, sin considerar otras razonables"
+    },
+    {
+      "id": "concluye_sin_datos",
+      "aspecto": "analisis",
+      "signo": "-",
+      "texto": "Concluye sin apoyarse en sus datos"
+    }
+  ],
+  "preguntas_discusion": [
+    "¿Qué les dicen los residuos del ajuste de la Tabla 4.2? En lugar del experimentador, ¿qué harían a continuación?",
+    "¿Las fuerzas al estirar y al relajar coinciden en las mismas posiciones? ¿Qué significaría que no?",
+    "¿Qué variables controlaron al probar un solo resorte y por qué?",
+    "¿Qué cambiaron del método mientras medían y qué dato los llevó a cambiarlo?",
+    "¿Qué sistema o supuesto de la ley de Hooke propondrían probar en la siguiente sesión? ¿Cómo sabrían si el modelo deja de funcionar?"
+  ],
+  "preguntas_control": [
+    "¿Qué dice la ley de Hooke y qué significa cada símbolo? (Fx = −kΔx: la fuerza del resorte es proporcional a la elongación Δx = x − x₀; k es la constante elástica, en N/m)",
+    "¿Por qué la ley de Hooke lleva un signo negativo? (la fuerza del resorte se opone a la elongación: apunta en sentido contrario a Δx)",
+    "¿Qué unidades tiene k y qué significa que sea grande? (N/m; el resorte es más rígido: hace falta más fuerza para estirarlo lo mismo)",
+    "¿Cómo obtienen k a partir de sus datos? (es la pendiente de la gráfica de F frente a Δx, por ejemplo con un ajuste por mínimos cuadrados)",
+    "¿Qué es x₀ y por qué importa medirlo bien? (la posición del extremo libre del resorte sin estirar; un error en x₀ desplaza todas las elongaciones)",
+    "¿Cómo deciden si sus datos son consistentes con la ley de Hooke? (con un ajuste lineal: los residuos deben ser del tamaño de las incertidumbres y no mostrar un patrón)",
+    "En la Tabla 4.2, ¿los residuos de un ajuste lineal son comparables con la incertidumbre de la fuerza? (no: varios son muchas veces mayores, χ² por grado de libertad ≈ 10, sobre todo en 0.04 m; pero la tabla no da la incertidumbre de la extensión, y con ±0.5 mm de la regla, k·δx ≈ 0.04 N, del orden de los residuos)",
+    "Según su análisis de la Tabla 4.2, ¿qué debería hacer el experimentador a continuación? (estimar la incertidumbre de la extensión, repetir las mediciones, sobre todo cerca de 0.04 m, y comparar estirar frente a relajar antes de rechazar el modelo)",
+    "Si un resorte cumple la ley de Hooke, ¿qué esperan al comparar las fuerzas al estirar y al relajar en la misma posición? (que coincidan dentro de la incertidumbre; una diferencia sistemática indica histéresis o deformación)",
+    "¿Por qué el instructor les pide no estirar el resorte más allá de cierto punto? (pasaría su límite elástico: queda deformado de forma permanente y deja de cumplir la ley de Hooke)",
+    "¿Qué variables controlan al probar un solo resorte? (el mismo resorte, el mismo punto de referencia x₀, la dirección del estiramiento y la posición del sensor)",
+    "Si conectan dos resortes iguales en serie, ¿cómo cambia la constante del sistema? ¿Y en paralelo? (en serie se reduce a la mitad, k/2; en paralelo se duplica, 2k)",
+    "¿Qué significa reflexionar «sobre la marcha» durante la práctica? (graficar mientras se mide y cambiar el método si los datos lo piden, justificando el cambio en el cuaderno)",
+    "¿Por qué conviene mirar los residuos y no solo la recta sobre los puntos? (los residuos muestran desviaciones y patrones que la recta esconde)"
+  ],
+  "conceptos_control": [
+    {
+      "id": "ley_hooke",
+      "texto": "Ley de Hooke y su signo"
+    },
+    {
+      "id": "constante_elastica",
+      "texto": "Constante elástica y cómo obtenerla"
+    },
+    {
+      "id": "residuos_incertidumbre",
+      "texto": "Residuos frente a incertidumbres"
+    },
+    {
+      "id": "analisis_tabla",
+      "texto": "Análisis de la Tabla 4.2 y qué hacer después"
+    },
+    {
+      "id": "carga_descarga",
+      "texto": "Estirar frente a relajar (histéresis)"
+    },
+    {
+      "id": "limite_elastico",
+      "texto": "Límite elástico"
+    },
+    {
+      "id": "variables_control",
+      "texto": "Variables por medir y por controlar"
+    },
+    {
+      "id": "ampliar_modelo",
+      "texto": "Ampliar el modelo (resortes en serie o en paralelo)"
+    }
+  ],
+  "feedback": {
+    "etiquetas": {
+      "variables_justificadas": {
+        "mejor": "Decidieron qué medir y qué controlar, y lo justificaron."
+      },
+      "sin_control_variables": {
+        "mejorar": "No dijeron qué variables controlaron.",
+        "sugerencia": "Si entre dos mediciones cambiara el punto de referencia x₀ o la dirección del estiramiento, ¿qué le pasaría a sus datos? ¿Qué mantuvieron fijo para evitarlo?",
+        "reforzar": "Identificar y controlar las variables del experimento."
+      },
+      "plan_sin_rango": {
+        "mejorar": "El plan no dice el rango, el paso ni cuántas veces medir.",
+        "sugerencia": "¿Hasta qué elongación pueden estirar sin dañar el resorte y cuántos puntos necesitan en ese rango para ver si la relación es lineal?",
+        "reforzar": "Planificar el rango, el paso y las repeticiones."
+      },
+      "propuesta_motivada": {
+        "mejor": "Propusieron un sistema o supuesto nuevo motivado por sus resultados."
+      },
+      "propuesta_vaga": {
+        "mejorar": "La propuesta para la siguiente sesión no tiene una pregunta comprobable.",
+        "sugerencia": "¿Qué resultado concreto de hoy los llevó a esa propuesta? ¿Qué medirían para saber si la ley de Hooke sigue funcionando?",
+        "reforzar": "Formular preguntas comprobables a partir de resultados previos."
+      },
+      "registro_completo": {
+        "mejor": "Registraron la fuerza y la elongación con unidades e incertidumbres."
+      },
+      "sin_x0": {
+        "mejorar": "No registraron x₀ ni cómo midieron la elongación.",
+        "sugerencia": "¿Desde qué posición midieron cada elongación? Si otro grupo repitiera su experimento, ¿sabría dónde poner el cero?",
+        "reforzar": "Registrar la posición de equilibrio y el método de medición."
+      },
+      "sin_incertidumbre": {
+        "mejorar": "Faltan las incertidumbres de la fuerza o de la elongación.",
+        "sugerencia": "¿Cuánto varía la lectura del sensor si repiten la misma posición? ¿Y con qué precisión leen la elongación en la regla?",
+        "reforzar": "Estimar y registrar las incertidumbres de cada medición."
+      },
+      "solo_estirar": {
+        "mejorar": "Midieron solo al estirar el resorte.",
+        "sugerencia": "Si relajan el resorte por las mismas posiciones, ¿esperan las mismas fuerzas? ¿Qué aprenderían si no coinciden?",
+        "reforzar": "Comparar las mediciones al estirar y al relajar."
+      },
+      "mejora_sobre_marcha": {
+        "mejor": "Mejoraron el método mientras medían y lo justificaron con sus datos."
+      },
+      "sin_grafica_en_vivo": {
+        "mejorar": "No graficaron mientras medían ni revisaron el método con los datos.",
+        "sugerencia": "Si hubieran graficado los primeros puntos, ¿habrían visto algo que los llevara a medir de otra forma?",
+        "reforzar": "Graficar sobre la marcha para mejorar el método."
+      },
+      "residuos_vs_incertidumbre": {
+        "mejor": "Juzgaron el modelo comparando los residuos con las incertidumbres."
+      },
+      "compara_estirar_relajar": {
+        "mejor": "Compararon las fuerzas al estirar y al relajar en las mismas posiciones."
+      },
+      "solo_pendiente": {
+        "mejorar": "Calcularon k, pero no juzgaron si la ley de Hooke describe sus datos.",
+        "sugerencia": "¿Qué tamaño tienen los residuos de su ajuste comparados con las incertidumbres? ¿Muestran algún patrón?",
+        "reforzar": "Comprobar un modelo con los residuos y las incertidumbres."
+      },
+      "ignora_actividad_1": {
+        "mejorar": "No analizaron la Tabla 4.2 ni dijeron qué debería hacer el experimentador.",
+        "sugerencia": "Si ajustan una recta a los datos de la Tabla 4.2, ¿los residuos caben en las incertidumbres? ¿Qué incertidumbre falta en la tabla y qué haría el experimentador para estimarla?",
+        "reforzar": "Analizar datos ajenos con las herramientas del curso."
+      },
+      "una_sola_interpretacion": {
+        "mejorar": "Dieron una sola interpretación de los resultados.",
+        "sugerencia": "Si sus datos no siguen la recta, ¿podría deberse al resorte, al método o a una incertidumbre que no estimaron? ¿Cómo distinguirían entre esas explicaciones?",
+        "reforzar": "Considerar varias interpretaciones razonables."
+      },
+      "concluye_sin_datos": {
+        "mejorar": "La conclusión no se apoya en sus datos.",
+        "sugerencia": "¿Qué número de su análisis respalda su conclusión? ¿Qué dirían si ese número fuera distinto?",
+        "reforzar": "Concluir con base en los datos."
+      }
+    }
+  }
+}

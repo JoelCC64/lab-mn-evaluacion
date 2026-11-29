@@ -66,13 +66,20 @@ test('configuraciones reales de las primeras actividades (Anexos B, C, D y G)', 
     assert.equal(t3.tareas.length, 6);
     assert.ok(t3.preguntas_control.length >= 12);
   }
-  // P4 y T4 (guías del aula virtual, 15-nov-2026): P4 Clásica con las tres secciones de siempre (la P4 de SQI aún no
-  // está publicada); T4 «Fuerzas de fricción», el mismo taller para las dos metodologías, con la evaluación integral del T1.
+  // P4 y T4 (guías del aula virtual, 15-nov-2026): P4 Clásica con las tres secciones de siempre; T4 «Fuerzas de fricción», el
+  // mismo taller para las dos metodologías, con la evaluación integral del T1. La P4 de SQI llegó el 27-nov (ver abajo).
   const p4 = configActividad(cfg, 'P4', 'TRAD');
   assert.deepEqual(p4.criterios.map((c) => [c.id, c.peso]), [['diseno', 0.2], ['datos', 0.3], ['analisis', 0.5]]);
   assert.equal(p4.bimestre, 2);
   assert.equal(bimestreDeActividad(cfg, 'P4', 'TRAD'), 2);
-  assert.equal(configActividad(cfg, 'P4', 'SQI'), null);
+  // P4 SQI «Comprobación y ampliación de modelos» (guía del 27-nov-2026): los tres aspectos de la Tabla 6 (máximo 9).
+  const p4s = configActividad(cfg, 'P4', 'SQI');
+  assert.equal(p4s.id, 'P4-SQI');
+  assert.equal(p4s.bimestre, 2);
+  assert.deepEqual(p4s.aspectos_aplicables, cfg.sqi.porPractica.P4);
+  assert.equal(p4s.aspectos_aplicables.reduce((s, a) => s + Math.max(...cfg.sqi.aspectos[a].escala), 0), 9);
+  assert.ok(p4s.aspectos_aplicables.every((a) => p4s.indicadores[a]?.length));
+  assert.ok(p4s.preguntas_control.length >= 12);
   assert.equal(cfg.catalogo.T4.titulo, 'Fuerzas de fricción');
   for (const m of ['TRAD', 'SQI']) {
     const t4 = configActividad(cfg, 'T4', m);
