@@ -2,6 +2,8 @@
 import { useState } from '../vendor/preact-htm.js';
 import { html, useApp, Pantalla, Chip, ChipMetodologia, Aviso, Cargando, enlace, Persona } from './base.js';
 import { HojaAgregarEstudiante, HojaCorregirNuevo } from './estudiante-nuevo.js';
+import { HojaCambioInterno, textoCambio, textoVieneDe } from './cambio-interno.js';
+import { asisteEnOtro } from '../nucleo/asiste.js';
 import { marcarAjustesRazonables } from '../datos/acciones.js';
 import { useCurso, textoBimestre, horario } from './curso-datos.js';
 import { nombreEvento } from './evento.js';
@@ -107,7 +109,9 @@ function Estudiantes({ paralelo, estudiantes }) {
   const [abierto, setAbierto] = useState(false);
   const [agregando, setAgregando] = useState(false);
   const [corrigiendo, setCorrigiendo] = useState(null);
+  const [cambio, setCambio] = useState(null);
   const activos = delCurso(estudiantes);
+  const vienen = estudiantes.filter((e) => e.asiste_aqui).sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
   const bajas = estudiantes.filter((e) => e.estado === 'baja');
   const orden = [...activos].sort((a, b) => compararGrupos(a.grupo_excel ?? '999', b.grupo_excel ?? '999') || a.nombre.localeCompare(b.nombre, 'es'));
   return html`
@@ -119,14 +123,26 @@ function Estudiantes({ paralelo, estudiantes }) {
       <div class="lista">
         ${[...orden, ...bajas].map((e) => html`
           <div class="fila">
-            <${Persona} estudiante=${e} detalle=${e.viene_de ? html`<span>· viene de ${e.viene_de.curso}</span>` : e.agregado ? null : e.grupo_excel ? html`<span>· grupo del Excel ${e.grupo_excel}</span>` : html`<span>· sin grupo en el Excel</span>`} />
+            <${Persona} estudiante=${e} detalle=${html`${e.viene_de ? html`<span>· viene de ${e.viene_de.curso}</span>` : e.agregado ? null : e.grupo_excel ? html`<span>· grupo del Excel ${e.grupo_excel}</span>` : html`<span>· sin grupo en el Excel</span>`}${asisteEnOtro(e) && html`<${Chip} tono="info">${textoCambio(e.asiste)}<//>`}`} />
+            ${asisteEnOtro(e) && html`<button class="boton chico" onClick=${() => setCambio(e)}>Cambio</button>`}
             ${e.agregado && html`<button class="boton chico" onClick=${() => setCorrigiendo(e)}>Corregir</button>`}
             <button class="boton chico" title="Ajustes razonables (Bienestar Estudiantil)" onClick=${() => alternarAR(e)}>${e.ajustes_razonables ? 'Quitar AR' : 'AR'}</button>
           </div>`)}
       </div>
+      ${vienen.length > 0 && html`
+        <p class="pequeno"><b>Asisten aquí desde otro paralelo · ${vienen.length}</b> (cambio interno: no cuentan en esta lista ni en el Excel de ${paralelo};
+          sus notas van a su paralelo)</p>
+        <div class="lista">
+          ${vienen.map((e) => html`
+            <div class="fila">
+              <${Persona} estudiante=${e} detalle=${html`<span>· ${textoVieneDe(e.asiste_aqui)}</span>`} />
+              <button class="boton chico" onClick=${() => setCambio(e)}>Cambio</button>
+            </div>`)}
+        </div>`}
       <button class="boton ancho" onClick=${() => setAgregando(true)}>Agregar un estudiante</button>
       ${agregando && html`<${HojaAgregarEstudiante} paralelo=${paralelo} alCerrar=${() => setAgregando(false)} />`}
       ${corrigiendo && html`<${HojaCorregirNuevo} estudiante=${corrigiendo} alCerrar=${() => setCorrigiendo(null)} />`}
+      ${cambio && html`<${HojaCambioInterno} estudiante=${cambio} alCerrar=${() => setCambio(null)} />`}
       <p class="tenue pequeno">Los grupos del Excel solo sirven para el primer evento; después mandan los grupos de la app.</p>`}`;
 }
 

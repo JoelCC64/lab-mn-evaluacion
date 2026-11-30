@@ -3,14 +3,18 @@ import { TABLAS_DE_EVENTO } from '../db.js';
 import { generarEventos } from '../nucleo/calendario.js';
 import { asistenciaDe, crearContexto, notaEvento, premioCuenta } from '../nucleo/motor.js';
 import { esVisitante } from '../nucleo/grupos.js';
+import { asisteEnOtro, planDelCambio } from '../nucleo/asiste.js';
 import { fechaCorta } from '../nucleo/util.js';
 
 /**
  * Todo lo registrado de un curso: estudiantes y filas de cada tabla de evento con evento «PARALELO:…».
  * Con `cfg`, también las recuperaciones vinculadas: un estudiante del curso que recuperó una actividad como visitante en
  * otro de mis cursos (de la misma metodología) trae su nota de allí, sin copiarla (ver `recuperacionesVinculadas`).
+ * Con `cfg`, además, el cambio interno de paralelo (ver `src/nucleo/asiste.js`): quien viene de otro de mis paralelos a
+ * las clases de este aparece en `estudiantes` con `asiste_aqui` (ver `asistentesDe`) y, con `vinculos`, quien de este
+ * curso asiste en otro trae lo de allá (`reg.vinculos` y sus décimas; ver `cambioInterno`). Nada de eso se guarda.
  */
-export async function registrosDelCurso(db, paralelo, cfg = null) {
+export async function registrosDelCurso(db, paralelo, cfg = null, { vinculos = true } = {}) {
   const prefijo = `${paralelo}:`;
   const [estudiantes, ...tablas] = await Promise.all([
     db.estudiantes.where('curso').equals(paralelo).toArray(),
@@ -18,14 +22,84 @@ export async function registrosDelCurso(db, paralelo, cfg = null) {
   ]);
   const reg = { estudiantes };
   TABLAS_DE_EVENTO.forEach((t, i) => { reg[t] = tablas[i]; });
-  if (cfg?.cursoPorId?.[paralelo]) {
+  if (cfg?.cursoPorId?.[paralelo]) reg.estudiantes = [...estudiantes, ...await asistentesDe(db, cfg, cfg.cursoPorId[paralelo], reg)];
+  if (cfg?.cursoPorId?.[paralelo] && vinculos) {
     const vinculadas = await recuperacionesVinculadas(db, cfg, cfg.cursoPorId[paralelo], reg);
     // Una recuperación escrita a mano manda sobre la vinculada.
     const manuales = new Set(reg.recuperaciones.map((r) => `${r.evento}|${r.estudiante}`));
     reg.recuperaciones = [...reg.recuperaciones, ...vinculadas.filter((r) => !manuales.has(`${r.evento}|${r.estudiante}`))];
     reg.decimas = [...reg.decimas, ...await decimasVinculadas(db, cfg, cfg.cursoPorId[paralelo], reg)];
+    const cambio = await cambioInterno(db, cfg, cfg.cursoPorId[paralelo], reg);
+    reg.vinculos = cambio.vinculos;
+    reg.decimas = [...reg.decimas, ...cambio.decimas];
+    // El plan del cambio también en su ficha de aquí (para mostrar qué hace allá y qué le queda aquí); no se guarda.
+    if (cambio.planes.size) reg.estudiantes = reg.estudiantes.map((e) => (cambio.planes.has(e.id) ? { ...e, plan_cambio: cambio.planes.get(e.id) } : e));
   }
   return reg;
+}
+
+/**
+ * Quienes vienen de otro de mis paralelos (misma metodología) a las clases de este por un cambio interno: una copia de su
+ * ficha como visita (no va al Excel de este curso ni cuenta en su lista), con `asiste_aqui: { de, desde, hasta, eventos,
+ * delegados }`: los eventos de aquí donde aparece y, para cada evento de su paralelo, el de aquí que lo reemplaza.
+ */
+async function asistentesDe(db, cfg, curso, reg) {
+  const vienen = (await db.estudiantes.toArray()).filter((e) => e.asiste?.paralelo === curso.paralelo && asisteEnOtro(e)
+    && e.estado !== 'baja' && e.estado !== 'visitante' && cfg.cursoPorId[e.curso]?.metodologia === curso.metodologia);
+  if (!vienen.length) return [];
+  const aqui = generarEventos(cfg, curso, reg.cambios_evento);
+  const salida = [];
+  for (const e of vienen) {
+    const cambios = await db.cambios_evento.where('evento').startsWith(`${e.curso}:`).toArray();
+    const propios = generarEventos(cfg, cfg.cursoPorId[e.curso], cambios);
+    const registrados = new Set((await db.asistencia.where('estudiante').equals(e.id).toArray())
+      .filter((f) => f.estado && f.evento.startsWith(`${e.curso}:`)).map((f) => f.evento));
+    const plan = planDelCambio(e.asiste, propios, aqui, registrados);
+    salida.push({
+      ...e, curso: curso.paralelo, estado: 'visitante', agregado: null, visita: { evento: null, paralelo: e.curso, profesor: null },
+      asiste_aqui: {
+        de: e.curso, desde: e.asiste.desde, hasta: e.asiste.hasta ?? null, eventos: [...plan.enOtro], delegados: [...plan.delegados],
+        enSuParalelo: [...plan.enSuParalelo],
+      },
+    });
+  }
+  return salida;
+}
+
+/**
+ * Cambio interno, del lado de su paralelo: quien de este curso asiste a las clases de otro de mis paralelos (misma
+ * metodología) hace allá las actividades que le tocan allá (ver `planDelCambio`) y su nota se registra aquí.
+ * Devuelve { vinculos: Map(«evento de aquí|estudiante» → { ctx, evento, paralelo }), decimas: las ganadas allá,
+ * planes: Map(estudiante → su `asiste_aqui` de allá) }.
+ */
+async function cambioInterno(db, cfg, curso, reg) {
+  const vinculos = new Map();
+  const decimas = [];
+  const planes = new Map();
+  const memo = new Map();
+  for (const e of reg.estudiantes) {
+    if (!asisteEnOtro(e) || e.estado === 'baja' || esVisitante(e)) continue;
+    const otro = cfg.cursoPorId[e.asiste.paralelo];
+    if (!otro || otro.metodologia !== curso.metodologia) continue;
+    if (!memo.has(otro.paralelo)) {
+      const regO = await registrosDelCurso(db, otro.paralelo, cfg, { vinculos: false });
+      memo.set(otro.paralelo, crearContexto(cfg, otro, generarEventos(cfg, otro, regO.cambios_evento), regO));
+    }
+    const ctxO = memo.get(otro.paralelo);
+    const alla = ctxO.estudiantePorId.get(e.id)?.asiste_aqui;
+    if (!alla) continue;
+    planes.set(e.id, alla);
+    for (const [propio, deAlla] of alla.delegados) {
+      const evento = ctxO.eventoPorId.get(deAlla);
+      if (evento) vinculos.set(`${propio}|${e.id}`, { ctx: ctxO, evento, paralelo: otro.paralelo });
+    }
+    for (const f of ctxO.reg.decimas) {
+      if (f.estudiante !== e.id || !alla.eventos.includes(f.evento) || !premioCuenta(ctxO, f)) continue;
+      const ev = ctxO.eventoPorId.get(f.evento);
+      decimas.push({ ...f, id: `${f.id}|asiste`, evento_fecha: ev.fecha, evento_bimestre: ev.bimestre, vinculada: { evento: f.evento, asiste: otro.paralelo } });
+    }
+  }
+  return { vinculos, decimas, planes };
 }
 
 /**

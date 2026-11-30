@@ -15,6 +15,9 @@ export function eventoBase(evento, eventos) {
 
 /**
  * Grupos del evento: su instantánea; si no tiene, la del evento anterior más cercano; si no hay, los del Excel.
+ * Cambio interno de paralelo: quien hace esta actividad en otro de mis paralelos (`reg.vinculos`) no está en los grupos
+ * de aquí, y quien viene de otro paralelo (`asiste_aqui`, ver `src/datos/consultas.js`) sí, en los eventos donde le toca:
+ * con su grupo de la instantánea o sin grupo.
  * Devuelve { porEstudiante: Map(id → grupo | null), fuente: { tipo: 'propia' | 'anterior' | 'excel', evento } }.
  */
 export function gruposDelEvento(evento, eventos, reg) {
@@ -30,10 +33,15 @@ export function gruposDelEvento(evento, eventos, reg) {
     }
   }
   const deInstantanea = new Map((filas ?? []).map((f) => [f.estudiante, f.grupo ?? null]));
+  const fuera = (id) => Boolean(reg.vinculos?.has(`${base.id}|${id}`));
   const porEstudiante = new Map();
   for (const e of activos(reg.estudiantes)) {
+    if (fuera(e.id)) continue;
     // Quien no está en la instantánea (por ejemplo, un estudiante nuevo) toma su grupo del Excel.
     porEstudiante.set(e.id, deInstantanea.has(e.id) ? deInstantanea.get(e.id) : (e.grupo_excel ?? null));
+  }
+  for (const e of reg.estudiantes) {
+    if (e.asiste_aqui?.eventos.includes(base.id)) porEstudiante.set(e.id, deInstantanea.get(e.id) ?? null);
   }
   if (fuente?.tipo === 'propia') {
     // Quien estaba en el evento y después fue dado de baja sigue apareciendo en ese evento. Un visitante solo
@@ -41,6 +49,7 @@ export function gruposDelEvento(evento, eventos, reg) {
     const porId = new Map(reg.estudiantes.map((e) => [e.id, e]));
     for (const [id, g] of deInstantanea) {
       const e = porId.get(id);
+      if (e?.asiste_aqui || fuera(id)) continue;
       if (esVisitante(e) && e.visita?.evento !== evento.id) continue;
       if (!porEstudiante.has(id)) porEstudiante.set(id, g);
     }

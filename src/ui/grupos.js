@@ -18,6 +18,9 @@ export function Grupos({ ctx, evento }) {
   const [cerrando, setCerrando] = useState(false);
   const [moviendo, setMoviendo] = useState(null);
   const conRubrica = seEvaluaPorGrupo(evento);
+  // Cambio interno de paralelo: quienes de este curso hacen esta actividad en otro paralelo.
+  const enOtro = [...ctx.vinculos].filter(([k]) => k.startsWith(`${evento.id}|`))
+    .map(([k, v]) => ({ e: ctx.estudiantePorId.get(k.split('|')[1]), paralelo: v.paralelo })).filter((x) => x.e);
 
   if (!lista.length && !sinGrupo.length) {
     return html`<${Aviso} tono="aviso">Este curso no tiene estudiantes. Carga el Excel del semestre en <a class="negrita" href=${enlace('datos')}>Datos</a>.<//>`;
@@ -61,12 +64,14 @@ export function Grupos({ ctx, evento }) {
               <span class="grupo-num vacio">–</span>
               <div class="principal">
                 <div class="linea1">${e.nombre}</div>
-                <div class="linea2">${a?.estado === 'no_vino' ? `no vino${a.motivo ? ` (${a.motivo})` : ''}` : 'tócalo para asignarle un grupo'}</div>
+                <div class="linea2">${e.asiste_aqui ? `de ${e.asiste_aqui.de} (cambio interno) · ` : ''}${a?.estado === 'no_vino' ? `no vino${a.motivo ? ` (${a.motivo})` : ''}` : 'tócalo para asignarle un grupo'}</div>
               </div>
             </button>`;
         })}
       </div>
       <p class="tenue pequeno">Al cerrar el pase, quien siga sin grupo queda como «no vino».</p>`}
+
+    ${enOtro.length > 0 && html`<p class="tenue pequeno">${`Hace${enOtro.length > 1 ? 'n' : ''} esta actividad en otro paralelo (cambio interno; su nota viene de allá): `}${enOtro.map((x) => `${x.e.nombre} → ${x.paralelo}`).join(' · ')}.</p>`}
 
     ${!pase?.cerrado && html`<button class="boton primario grande" onClick=${() => setCerrando(true)}>Cerrar pase</button>`}
 

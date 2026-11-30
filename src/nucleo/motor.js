@@ -30,8 +30,18 @@ export function crearContexto(cfg, curso, eventos, reg) {
     recuperaciones: indice('recuperaciones', (f) => `${f.evento}|${f.estudiante}`),
     plic: indice('plic', (f) => f.estudiante),
     decimas: agruparPor(reg.decimas ?? [], (f) => f.estudiante),
+    // Cambio interno de paralelo: (evento de aquí|estudiante) → { ctx, evento, paralelo } del paralelo donde lo hace.
+    vinculos: reg.vinculos ?? new Map(),
     cacheGrupos: new Map(),
   };
+}
+
+/**
+ * Si el estudiante hace este evento en otro de mis paralelos (cambio interno; ver `src/nucleo/asiste.js`), lo de allá:
+ * { ctx, evento, paralelo }. Su asistencia, su nota, su preparatorio y su control de aquí son los de allá.
+ */
+export function vinculoDe(ctx, evento, estudiante) {
+  return ctx.vinculos?.get(`${evento.id}|${estudiante}`) ?? null;
 }
 
 /** Grupo de cada estudiante en el evento (Map id → grupo | null). */
@@ -45,6 +55,8 @@ export function gruposDe(ctx, evento) {
 /** Asistencia de un estudiante en un evento (un TC usa la de su práctica). */
 export function asistenciaDe(ctx, evento, estudiante) {
   const base = eventoBase(evento, ctx.eventos);
+  const v = vinculoDe(ctx, base, estudiante);
+  if (v) return { ...asistenciaDe(v.ctx, v.evento, estudiante), otroParalelo: v.paralelo };
   const fila = ctx.asistencia.get(`${base.id}|${estudiante}`);
   const pase = ctx.pases.get(base.id);
   const paseCerrado = Boolean(pase?.cerrado);
@@ -226,6 +238,8 @@ export function notaEvento(ctx, evento, estudiante) {
     evento: evento.id, codigo: evento.codigo, estudiante, estado: 'pendiente', valor: null, motivo: null,
     grupo: null, asistencia: null, partes: {}, pendiente_nomina: est?.estado === 'pendiente',
   };
+  const v = vinculoDe(ctx, evento, estudiante);
+  if (v) return { ...notaEvento(v.ctx, v.evento, estudiante), evento: evento.id, codigo: evento.codigo, pendiente_nomina: r.pendiente_nomina, otroParalelo: v.paralelo };
   if (!evento.con_nota) return { ...r, estado: 'sin_nota' };
 
   const rec = ctx.recuperaciones.get(`${evento.id}|${estudiante}`);
@@ -297,6 +311,8 @@ export function notaEvento(ctx, evento, estudiante) {
 
 /** Trabajo preparatorio (nivel 0/1/2 → nota nivel/2). Solo donde califica (Clásica). */
 export function notaPreparatorio(ctx, evento, estudiante) {
+  const v = vinculoDe(ctx, evento, estudiante);
+  if (v) return { ...notaPreparatorio(v.ctx, v.evento, estudiante), otroParalelo: v.paralelo };
   const p = ctx.cfg.preparatorio;
   if (!p.aplica_a.includes(evento.tipo) || !p.califica[ctx.curso.metodologia]) return { estado: 'sin_nota' };
   if (evento.estado !== 'normal') return { estado: 'excluido', motivo: evento.motivo };
@@ -324,6 +340,8 @@ export function notaPreparatorio(ctx, evento, estudiante) {
  * Estados: 'calculada' (cuenta como control) · 'sorteado' · 'no_esta' · 'sin_control'.
  */
 export function notaControl(ctx, evento, estudiante) {
+  const v = vinculoDe(ctx, evento, estudiante);
+  if (v) return { ...notaControl(v.ctx, v.evento, estudiante), otroParalelo: v.paralelo };
   const co = ctx.cfg.controlOral;
   const fila = ctx.controles.get(`${evento.id}|${estudiante}`);
   if (!fila) return { estado: 'sin_control' };
@@ -353,7 +371,7 @@ function componentePorActividades(ctx, estudiante, comp) {
     const evento = ctx.eventos.find((e) => e.codigo === codigo);
     if (!evento) return { codigo, peso, estado: 'excluido', motivo: 'no está en el cronograma del curso' };
     const n = notaEvento(ctx, evento, estudiante);
-    return { codigo, evento: evento.id, peso, estado: n.estado, valor: n.valor, motivo: n.motivo };
+    return { codigo, evento: evento.id, peso, estado: n.estado, valor: n.valor, motivo: n.motivo, otroParalelo: n.otroParalelo ?? null };
   });
   const validos = items.filter((i) => i.estado !== 'excluido' && i.estado !== 'sin_nota');
   const calculados = validos.filter((i) => i.estado === 'calculada');
@@ -449,6 +467,17 @@ export function resumenEvento(ctx, evento) {
       preparatorio: notaPreparatorio(ctx, evento, est.id),
       control: notaControl(ctx, evento, est.id),
     }));
+  // Quien hace esta actividad en otro paralelo (cambio interno) no está en los grupos de aquí, pero su nota es de aquí.
+  for (const [clave, v] of ctx.vinculos ?? []) {
+    const [ev, id] = clave.split('|');
+    const est = ctx.estudiantePorId.get(id);
+    if (ev !== evento.id || !est || grupos.has(id)) continue;
+    filas.push({
+      estudiante: est, grupo: null, otroParalelo: v.paralelo,
+      asistencia: asistenciaDe(ctx, evento, id), nota: notaEvento(ctx, evento, id),
+      preparatorio: notaPreparatorio(ctx, evento, id), control: notaControl(ctx, evento, id),
+    });
+  }
   const avisos = [];
   const base = eventoBase(evento, ctx.eventos);
   if (evento.tipo === 'trabajo_casa' && evento.con_nota && evento.estado === 'normal' && base !== evento && !ctx.pases.get(base.id)?.cerrado) {

@@ -5,7 +5,7 @@
 // «—» si el evento no se hizo en el curso (feriado o sin clase); 0 si el estudiante faltó (el motivo va
 // en las observaciones). Los componentes y la nota del bimestre se escriben solo cuando están completos.
 
-import { fechaADate, redondear } from './util.js';
+import { fechaADate, fechaCorta, redondear } from './util.js';
 import { controlCalifica, esquemaDe } from './config.js';
 import { TIPOS_SESION } from './calendario.js';
 import { gruposDelEvento } from './grupos.js';
@@ -109,7 +109,13 @@ function observacionEvento(evento, n, hoy) {
 /** «P1: no vino · T2: no se hizo (feriado) · B1: sin control oral». */
 function observaciones(ctx, id, { hoy, fijadas }) {
   const partes = [];
-  if (ctx.estudiantePorId.get(id)?.estado === 'pendiente') partes.push('pendiente de nómina');
+  const est = ctx.estudiantePorId.get(id);
+  if (est?.estado === 'pendiente') partes.push('pendiente de nómina');
+  const enOtro = ctx.eventos.filter((e) => ctx.vinculos?.has(`${e.id}|${id}`) && e.con_nota).map((e) => e.codigo);
+  if (enOtro.length) {
+    const { paralelo, desde, hasta } = est.asiste;
+    partes.push(`asiste en ${paralelo} desde el ${fechaCorta(desde)}${hasta ? ` hasta el ${fechaCorta(hasta)}` : ''} (cambio interno): ${enOtro.join(', ')} de allá`);
+  }
   for (const e of ctx.eventos) {
     if (!e.con_nota) continue;
     if (fijadas?.has(e.id)) { partes.push(`${e.codigo}: nota puesta a mano en el Excel`); continue; }

@@ -93,9 +93,10 @@ export function Notas({ paralelo }) {
 }
 
 function textoItem(i) {
-  if (i.estado === 'calculada') return `${sobreDiez(i.valor)}/10${i.motivo ? ` · ${i.motivo}` : ''}`;
-  if (i.estado === 'excluido') return `no cuenta · ${i.motivo}`;
-  return `pendiente · ${i.motivo ?? 'sin evaluar'}`;
+  const alla = i.otroParalelo ? ` · en ${i.otroParalelo}` : '';
+  if (i.estado === 'calculada') return `${sobreDiez(i.valor)}/10${i.motivo ? ` · ${i.motivo}` : ''}${alla}`;
+  if (i.estado === 'excluido') return `no cuenta · ${i.motivo}${alla}`;
+  return `pendiente · ${i.motivo ?? 'sin evaluar'}${alla}`;
 }
 
 function HojaDesglose({ ctx, fila, bimestre, esquema, cerrar }) {

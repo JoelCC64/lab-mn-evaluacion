@@ -570,11 +570,64 @@ export async function pasarEstudianteAlCurso(db, id, curso, ahora = ahoraISO()) 
   if (e.curso === curso && e.estado !== 'baja') throw new Error(`${e.nombre} ya está en ${curso}.`);
   if (e.estado === 'baja') throw new Error(`${e.nombre} está de baja en ${e.curso}: agrégalo como estudiante nuevo.`);
   const nuevo = {
-    ...e, curso, estado: 'pendiente', grupo_excel: null, numero: null, observacion_excel: null, agregado: ahora, actualizado: ahora,
+    ...e, curso, estado: 'pendiente', grupo_excel: null, numero: null, observacion_excel: null, agregado: ahora, actualizado: ahora, asiste: null,
     viene_de: { curso: e.curso, estado: e.estado, grupo_excel: e.grupo_excel ?? null, numero: e.numero ?? null, observacion_excel: e.observacion_excel ?? null, agregado: e.agregado ?? null },
   };
   await db.estudiantes.put(nuevo);
   return nuevo;
+}
+
+// ---------- Cambio interno de paralelo ----------
+
+const FECHA = /^\d{4}-\d{2}-\d{2}$/;
+
+/**
+ * Cambio interno de paralelo: el estudiante asiste desde `desde` («AAAA-MM-DD») a las clases de `paralelo`, otro de mis
+ * cursos con la misma metodología, sin cambiar la nómina: sigue en su curso y en su hoja del Excel, y lo que hace allá
+ * (grupo, asistencia, nota, preparatorio, control, décimas) cuenta en su paralelo (ver `src/nucleo/asiste.js`).
+ * Un solo cambio por estudiante.
+ */
+export async function asistirEnOtroParalelo(db, cfg, id, paralelo, desde, ahora = ahoraISO()) {
+  const e = await db.estudiantes.get(id);
+  if (!e || e.estado === 'visitante' || e.estado === 'baja') throw new Error('Ese estudiante no está en la lista de tus cursos.');
+  const propio = cfg.cursoPorId[e.curso];
+  const otro = cfg.cursoPorId[paralelo];
+  if (!otro) throw new Error(`${paralelo} no es uno de tus cursos.`);
+  if (e.curso === paralelo) throw new Error(`${e.nombre} ya es de ${paralelo}.`);
+  if (propio?.metodologia !== otro.metodologia) {
+    throw new Error(`${e.curso} y ${paralelo} no tienen la misma metodología: lo que haga allá no se puede calificar en su paralelo.`);
+  }
+  if (e.asiste?.paralelo) throw new Error(`${e.nombre} ya tiene un cambio interno a ${e.asiste.paralelo}: quítalo antes de hacer otro.`);
+  if (!FECHA.test(String(desde ?? ''))) throw new Error('Falta la fecha desde la que asiste allá.');
+  const { inicio, ultimo_dia_clases: fin } = cfg.semestre;
+  if (desde < inicio || desde > fin) throw new Error(`La fecha tiene que estar dentro del semestre (${inicio} a ${fin}).`);
+  await db.estudiantes.put({ ...e, asiste: { paralelo, desde, hasta: null, fecha: ahora }, actualizado: ahora });
+}
+
+/** Termina el cambio interno: desde `hasta` («AAAA-MM-DD», día en que vuelve) asiste otra vez a su paralelo. */
+export async function terminarCambioInterno(db, id, hasta, ahora = ahoraISO()) {
+  const e = await db.estudiantes.get(id);
+  if (!e?.asiste?.paralelo) throw new Error('No tiene un cambio interno de paralelo.');
+  if (!FECHA.test(String(hasta ?? ''))) throw new Error('Falta la fecha desde la que vuelve a su paralelo.');
+  if (hasta <= e.asiste.desde) throw new Error('Tiene que ser después del inicio del cambio; si fue un error, quita el cambio.');
+  await db.estudiantes.put({ ...e, asiste: { ...e.asiste, hasta }, actualizado: ahora });
+}
+
+/**
+ * Quita el cambio interno (fue un error): vuelve a su paralelo como si nada y se borra lo que se le registró en los eventos
+ * del otro paralelo (grupos, asistencia, controles, notas, décimas…). Lo de su paralelo no se toca.
+ */
+export async function quitarCambioInterno(db, id) {
+  const e = await db.estudiantes.get(id);
+  if (!e?.asiste?.paralelo) throw new Error('No tiene un cambio interno de paralelo.');
+  const prefijo = `${e.asiste.paralelo}:`;
+  const tablas = TABLAS_DE_EVENTO.filter((t) => t !== 'cambios_evento');
+  await db.transaction('rw', [db.estudiantes, ...tablas.map((t) => db.table(t))], async () => {
+    await db.estudiantes.put({ ...e, asiste: null, actualizado: ahoraISO() });
+    for (const t of tablas) {
+      await db.table(t).filter((f) => f.evento?.startsWith(prefijo) && (f.estudiante === id || (f.unidad === 'estudiante' && f.unidad_id === id))).delete();
+    }
+  });
 }
 
 /**
@@ -593,6 +646,7 @@ export async function corregirEstudianteNuevo(db, id, { codigo, nombre }, ahora 
     return id;
   }
   if (e.viene_de) throw new Error(`Viene de ${e.viene_de.curso}: su código no se cambia aquí (lo registrado allá quedaría con el código viejo).`);
+  if (e.asiste?.paralelo) throw new Error(`Asiste en ${e.asiste.paralelo} (cambio interno): su código no se cambia mientras tenga ese cambio.`);
   const otro = await db.estudiantes.get(datos.codigo);
   if (otro) throw new Error(`El código ${datos.codigo} ya es de ${otro.nombre} (${otro.curso}).`);
   const tablas = TABLAS_DE_EVENTO.filter((t) => t !== 'cambios_evento');

@@ -1,7 +1,8 @@
 // Estudiante agregado en la app (matrícula extraordinaria): corregir su código o su nombre, o quitarlo si fue un error.
 import { useState } from '../vendor/preact-htm.js';
 import { html, useApp, useVivo, Hoja, Persona } from './base.js';
-import { corregirEstudianteNuevo, pasarEstudianteAlCurso, quitarEstudianteNuevo, sumarEstudianteAlCurso } from '../datos/acciones.js';
+import { corregirEstudianteNuevo, quitarEstudianteNuevo, sumarEstudianteAlCurso } from '../datos/acciones.js';
+import { OpcionesDeCambio } from './cambio-interno.js';
 
 export function HojaCorregirNuevo({ estudiante, alCerrar }) {
   const { db, avisar } = useApp();
@@ -45,7 +46,8 @@ export function HojaCorregirNuevo({ estudiante, alCerrar }) {
 
 /**
  * Suma un estudiante al curso desde la lista de estudiantes: uno nuevo (matrícula extraordinaria o de un curso de otro
- * docente: código y nombre) o uno de mis otros cursos (un cambio de paralelo: pasa de curso).
+ * docente: código y nombre) o uno de mis otros cursos: un cambio interno (asiste aquí, sus notas siguen en su paralelo)
+ * o un cambio oficial de paralelo (pasa de curso).
  */
 export function HojaAgregarEstudiante({ paralelo, alCerrar }) {
   const [modo, setModo] = useState('nuevo');
@@ -87,38 +89,21 @@ function PestanaNuevo({ paralelo, alCerrar }) {
 }
 
 function PestanaMios({ paralelo, alCerrar }) {
-  const { cfg, db, avisar } = useApp();
+  const { cfg, db } = useApp();
   const todos = useVivo(() => db.estudiantes.toArray(), []);
   const otros = cfg.cursos.map((c) => c.paralelo).filter((p) => p !== paralelo);
-  const [de, setDe] = useState(otros[0]);
+  const [de, setDe] = useState(otros.find((p) => cfg.cursoPorId[p].metodologia === cfg.cursoPorId[paralelo].metodologia) ?? otros[0]);
   const [buscar, setBuscar] = useState('');
   const [elegido, setElegido] = useState(null);
   const norm = (t) => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const lista = (todos ?? [])
     .filter((e) => e.curso === de && e.estado !== 'baja' && e.estado !== 'visitante' && norm(`${e.nombre} ${e.codigo}`).includes(norm(buscar.trim())))
     .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
-  const pasar = async () => {
-    try {
-      await pasarEstudianteAlCurso(db, elegido.id, paralelo);
-      avisar(`${elegido.nombre} pasó de ${elegido.curso} a ${paralelo}.`, 'ok');
-      alCerrar();
-    } catch (e) { avisar(e.message, 'mal'); }
-  };
-  if (elegido) {
-    return html`
-      <p><b>${elegido.nombre}</b> (${elegido.codigo}) pasa de <b>${elegido.curso}</b> a <b>${paralelo}</b>.</p>
-      <p class="tenue pequeno">Deja de contar en ${elegido.curso} y queda en ${paralelo} como <b>pendiente</b>, sin grupo. Lo que se le registró en los eventos de
-        ${elegido.curso} se conserva allá. Para que el cambio dure, quítalo también de la hoja de ${elegido.curso} del Excel y ponlo en la de ${paralelo}: si el
-        Excel lo sigue trayendo en ${elegido.curso}, al leerlo volvería allá. Si fue un error, se devuelve desde su ficha («Corregir»).</p>
-      <div class="botones">
-        <button class="boton" onClick=${() => setElegido(null)}>Atrás</button>
-        <button class="boton primario" onClick=${pasar}>Pasar a ${paralelo}</button>
-      </div>`;
-  }
+  if (elegido) return html`<${OpcionesDeCambio} elegido=${elegido} paralelo=${paralelo} atras=${() => setElegido(null)} alCerrar=${alCerrar} />`;
   return html`
     <div class="campo"><label>Del curso</label>
       <select class="entrada" value=${de} onChange=${(e) => setDe(e.currentTarget.value)}>
-        ${otros.map((p) => html`<option value=${p}>${p}</option>`)}
+        ${otros.map((p) => html`<option value=${p}>${`${p} · ${cfg.cursoPorId[p].metodologia === cfg.cursoPorId[paralelo].metodologia ? 'misma metodología' : 'otra metodología'}`}</option>`)}
       </select></div>
     <div class="campo"><label>Buscar por nombre o código</label>
       <input class="entrada" value=${buscar} onInput=${(e) => setBuscar(e.currentTarget.value)} autocomplete="off" /></div>
@@ -126,7 +111,7 @@ function PestanaMios({ paralelo, alCerrar }) {
       ${todos === undefined ? html`<p class="tenue">Cargando…</p>` : lista.length === 0 ? html`<p class="tenue">Nadie coincide en ${de}.</p>` : lista.map((e) => html`
         <div class="fila">
           <${Persona} estudiante=${e} />
-          <button class="boton chico" onClick=${() => setElegido(e)}>Pasar aquí</button>
+          <button class="boton chico" onClick=${() => setElegido(e)}>Elegir</button>
         </div>`)}
     </div>
     <div class="botones"><button class="boton" onClick=${alCerrar}>Cancelar</button></div>`;

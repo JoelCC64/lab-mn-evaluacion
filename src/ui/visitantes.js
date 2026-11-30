@@ -33,7 +33,7 @@ function DeMisCursos({ evento, grupo, grupos, alCerrar }) {
   const yaAqui = new Set((todos ?? []).filter((e) => e.estado === 'visitante' && e.visita?.evento === evento.id).map((e) => e.codigo));
   const lista = (todos ?? [])
     .filter((e) => e.estado !== 'baja' && e.estado !== 'visitante' && e.curso !== evento.curso && cfg.cursoPorId[e.curso]?.metodologia === metodologia
-      && !yaAqui.has(e.codigo) && norm(`${e.nombre} ${e.codigo} ${e.curso}`).includes(norm(buscar.trim())))
+      && !yaAqui.has(e.codigo) && e.asiste?.paralelo !== evento.curso && norm(`${e.nombre} ${e.codigo} ${e.curso}`).includes(norm(buscar.trim())))
     .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'))
     .slice(0, 12);
   const agregar = async (e) => {

@@ -2,7 +2,7 @@
 // Guarda todos los archivos de la app para que funcione sin conexión.
 // En localhost usa primero la red (desarrollo); publicada, usa primero lo guardado (rápido y sin conexión).
 
-const VERSION = '0.12.38-468a863731';
+const VERSION = '0.12.39-f436de5a2c';
 const CACHE = `lab-mn-${VERSION}`;
 const ARCHIVOS = [
   "./",
@@ -24,6 +24,7 @@ const ARCHIVOS = [
   "src/datos/simulacion.js",
   "src/db.js",
   "src/estilos.css",
+  "src/nucleo/asiste.js",
   "src/nucleo/bimestre.js",
   "src/nucleo/calendario.js",
   "src/nucleo/config.js",
@@ -56,6 +57,7 @@ const ARCHIVOS = [
   "src/ui/archivos.js",
   "src/ui/base.js",
   "src/ui/buscar.js",
+  "src/ui/cambio-interno.js",
   "src/ui/control.js",
   "src/ui/curso-datos.js",
   "src/ui/curso.js",

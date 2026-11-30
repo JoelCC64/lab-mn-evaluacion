@@ -52,7 +52,7 @@ export function Resumen({ ctx, evento }) {
         <tbody>
           ${orden.map((f) => html`
             <tr onClick=${() => setDetalle(f)} style="cursor:pointer">
-              <td class="nombre-celda">${apellidos(f.estudiante.nombre)}${f.estudiante.estado === 'pendiente' ? ' ·p' : esVisitante(f.estudiante) ? ' ·v' : ''}
+              <td class="nombre-celda">${apellidos(f.estudiante.nombre)}${f.otroParalelo ? ` ·${f.otroParalelo}` : f.estudiante.estado === 'pendiente' ? ' ·p' : esVisitante(f.estudiante) ? ' ·v' : ''}
                 <span class="nombres">${nombres(f.estudiante.nombre)}</span>
                 ${motivoFila(f) && html`<span class="motivo">${motivoFila(f)}</span>`}</td>
               <td class="num">${f.grupo ?? '–'}</td>
@@ -64,7 +64,7 @@ export function Resumen({ ctx, evento }) {
         </tbody>
       </table>
     </div>
-    <p class="tenue pequeno">As.: P presente · F falta · R recuperó con otro profesor · RA se retiró antes. Nota sobre 10 · «…» pendiente · p = pendiente de nómina · v = de otro curso (recupera aquí). Toca una fila para ver el detalle, registrar una recuperación o un ajuste.</p>
+    <p class="tenue pequeno">As.: P presente · F falta · R recuperó con otro profesor · RA se retiró antes. Nota sobre 10 · «…» pendiente · p = pendiente de nómina · v = de otro curso (recupera aquí o asiste aquí por un cambio interno) · GR… = lo hace en ese paralelo (cambio interno: su nota viene de allá). Toca una fila para ver el detalle, registrar una recuperación o un ajuste.</p>
     <${TarjetaVisitantes} ctx=${ctx} evento=${evento} />
     <${DecimasDelEvento} ctx=${ctx} evento=${evento} />
     ${evento.estado === 'normal' && evento.con_nota && !['trabajo_casa', 'plic'].includes(evento.tipo) && html`<${RecuperacionesDelEvento} ctx=${ctx} evento=${evento} directa=${true} />`}
@@ -104,8 +104,12 @@ function HojaDetalle({ fila, evento, ctx, cerrar }) {
   return html`
     <${Hoja} titulo="Detalle" alCerrar=${cerrar}>
       <${Persona} estudiante=${fila.estudiante} />
+      ${fila.otroParalelo && html`<p class="pequeno">Hace esta actividad en <b>${fila.otroParalelo}</b> (cambio interno): su asistencia y su nota vienen de allá y
+        cuentan aquí. Se registran y se corrigen en ${fila.otroParalelo}.</p>`}
+      ${fila.estudiante.asiste_aqui && html`<p class="pequeno">Es de <b>${fila.estudiante.asiste_aqui.de}</b> y asiste aquí (cambio interno): lo que se le registre
+        aquí cuenta en ${fila.estudiante.asiste_aqui.de}.</p>`}
       <table class="tabla"><tbody>
-        <tr><td>Grupo</td><td>${fila.grupo ?? 'sin grupo'}</td></tr>
+        <tr><td>Grupo</td><td>${fila.otroParalelo ? `${nota.grupo ?? 'sin grupo'} (en ${fila.otroParalelo})` : (fila.grupo ?? 'sin grupo')}</td></tr>
         <tr><td>Asistencia</td><td>${asistencia.estado ? (ctx.cfg.asistencia.estados[asistencia.estado]?.texto ?? asistencia.estado) : 'sin registro'}${asistencia.motivo ? ` (${asistencia.motivo})` : ''}</td></tr>
         ${asistencia.observacion && html`<tr><td>Observación</td><td>${asistencia.observacion}</td></tr>`}
         ${evento.con_nota && html`<tr><td>Nota del evento</td><td><b>${nota.estado === 'calculada' ? `${sobreDiez(nota.valor)}/10` : nota.estado}</b>${nota.motivo ? ` · ${nota.motivo}` : ''}</td></tr>`}
@@ -118,9 +122,9 @@ function HojaDetalle({ fila, evento, ctx, cerrar }) {
         ${preparatorio.estado !== 'sin_nota' && html`<tr><td>Preparatorio</td><td>${preparatorio.estado === 'calculada' ? `${preparatorio.nivel}/2` : preparatorio.estado}${preparatorio.motivo ? ` · ${preparatorio.motivo}` : ''}</td></tr>`}
         ${control.estado !== 'sin_control' && html`<tr><td>Control oral</td><td>${control.estado === 'calculada' ? (control.valor !== null ? `${sobreDiez(control.valor)}/10 (${(control.puntajes ?? []).join(', ') || control.motivo})` : (control.aprobado ? 'aprobado' : 'no aprobado')) : control.estado}</td></tr>`}
       </tbody></table>
-      ${!esVisitante(fila.estudiante) && html`<${DecimasDeEstudiante} ctx=${ctx} evento=${evento} estudiante=${fila.estudiante} />`}
-      ${evento.con_nota && !esVisitante(fila.estudiante) && html`<${RecuperacionDelEstudiante} ctx=${ctx} evento=${evento} estudiante=${fila.estudiante} falta=${asistencia.falta} />`}
-      ${evento.con_nota && html`
+      ${!fila.otroParalelo && (!esVisitante(fila.estudiante) || fila.estudiante.asiste_aqui) && html`<${DecimasDeEstudiante} ctx=${ctx} evento=${evento} estudiante=${fila.estudiante} />`}
+      ${evento.con_nota && !fila.otroParalelo && (!esVisitante(fila.estudiante) || fila.estudiante.asiste_aqui) && html`<${RecuperacionDelEstudiante} ctx=${ctx} evento=${evento} estudiante=${fila.estudiante} falta=${asistencia.falta} />`}
+      ${evento.con_nota && !fila.otroParalelo && html`
         <div class="tarjeta">
           <h3>Ajuste individual</h3>
           <p class="tenue pequeno">Reemplaza la nota de este evento para este estudiante. Siempre con motivo.</p>
