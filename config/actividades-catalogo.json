@@ -8,7 +8,7 @@
   "P2": { "tipo": "practica", "titulo": { "TRAD": "Velocidad media y MRUV", "SQI": "Introducción a la comprobación de modelos" } },
   "P3": { "tipo": "practica", "titulo": { "TRAD": "Poleas y polipastos", "SQI": "Comprobación de modelos y ética" } },
   "P4": { "tipo": "practica", "titulo": { "TRAD": "Segunda ley de Newton", "SQI": "Comprobación y ampliación de modelos (parte 1)" } },
-  "P5": { "tipo": "practica", "titulo": { "TRAD": "Trabajo y energía", "SQI": "Comprobación y ampliación de modelos (parte 2)" } },
+  "P5": { "tipo": "practica", "titulo": { "TRAD": "Trabajo y energía cinética", "SQI": "Comprobación y ampliación de modelos (parte 2)" } },
   "P6": { "tipo": "practica", "titulo": { "TRAD": "Impulso y momento lineal", "SQI": "Proyecto (parte 1)" } },
   "P7": { "tipo": "practica", "titulo": { "TRAD": "MAS", "SQI": "Proyecto (parte 2) y presentación grupal" } },
 

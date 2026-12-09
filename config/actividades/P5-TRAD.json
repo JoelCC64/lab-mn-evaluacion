@@ -1,0 +1,363 @@
+{
+  "id": "P5-TRAD",
+  "codigo": "P5",
+  "fuente": "Guía P05 «Trabajo y energía cinética» (aula virtual, curso general, Tema 5); preguntas del coloquio propuestas el 8-dic-2026, pendientes de revisión",
+  "tipo": "practica",
+  "metodologia": "TRAD",
+  "bimestre": 2,
+  "componente": "diseno_datos_analisis",
+  "unidad_calificacion": "grupo",
+  "individual": [
+    "trabajo_preparatorio",
+    "control_oral"
+  ],
+  "asistencia": "pase_final_por_grupo",
+  "cierre": [
+    "trabajo_firmado"
+  ],
+  "penalizacion_total": "equipo_no_ordenado",
+  "criterios": [
+    {
+      "id": "diseno",
+      "corto": "diseño",
+      "nombre": "Diseño experimental",
+      "peso": 0.2,
+      "escala": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "indicadores": [
+        "Pista armada con los soportes y el receptor del DigiCart, nivelada con el nivelador (completamente horizontal)",
+        "El extremo con la polea sobresale de la mesa y el contenedor de película cuelga libremente",
+        "Tornillo de latón en el sensor de fuerza del DigiCart, unido al contenedor con el hilo que pasa por la polea",
+        "Recorrido de 90 cm marcado sobre la pista, con una posición de inicio desde la que el DigiCart sale del reposo",
+        "measureAPP conectada al DigiCart, solo con el canal F [N], tasa de muestreo de 100 Hz y promedio móvil de 10"
+      ],
+      "niveles": {
+        "0": "Montaje incorrecto o depende totalmente del profesor.",
+        "2": "Montaje funcional con correcciones tras la observación: pista sin nivelar, hilo fuera de la polea, sensor sin configurar o salida no desde el reposo.",
+        "4": "Montaje correcto a la primera: pista nivelada, 90 cm marcados, hilo sobre la polea con el contenedor colgando libre y measureAPP configurada (F, 100 Hz, promedio móvil 10)."
+      }
+    },
+    {
+      "id": "datos",
+      "corto": "datos",
+      "nombre": "Toma de datos",
+      "peso": 0.3,
+      "escala": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "indicadores": [
+        "Masa del DigiCart (con el tornillo de latón) y masa total del contenedor con tapa medidas con la balanza para cada configuración",
+        "Fuerza sin tensión (al menos 3 s) y fuerza promedio solo en el tramo del movimiento (línea horizontal con pendiente 0); registra su diferencia",
+        "Tiempo de recorrido de los 90 cm, con el cronómetro iniciado al soltar el DigiCart",
+        "Cinco ensayos por masa, de 20 g a 60 g en el contenedor en pasos de 10 g: Tabla 5.1 completa con promedios, unidades e incertidumbres",
+        "Reparto de roles con participación de todos"
+      ],
+      "niveles": {
+        "0": "Datos incompletos o no registrados.",
+        "2": "Tabla completa pero con desorden, unidades o incertidumbres faltantes, menos de 5 ensayos, fuerza leída fuera del tramo del movimiento o sin restar la lectura sin tensión.",
+        "4": "Tabla 5.1 completa (5 tiempos y 5 fuerzas para cada una de las cinco masas, con promedios), masas medidas, fuerza corregida con la lectura sin tensión, unidades e incertidumbres; trabajo repartido."
+      }
+    },
+    {
+      "id": "analisis",
+      "corto": "análisis",
+      "nombre": "Análisis",
+      "peso": 0.5,
+      "escala": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "indicadores": [
+        "Identifica la tensión del hilo como la fuerza que hace trabajo sobre el DigiCart (el peso y la normal no hacen trabajo)",
+        "Velocidad final y variación de energía cinética del DigiCart para cada masa (sale del reposo con fuerza constante: v = 2d/t, ΔK = ½mv²), con su incertidumbre",
+        "Gráfica de ΔK frente a F con ajuste lineal; la pendiente interpretada como la distancia recorrida (ΔK = W = F·d)",
+        "Compara ΔK con el trabajo F·d, calcula el error con 40 g en el contenedor y explica la diferencia con el montaje (fricción, polea, tiempo de reacción)",
+        "Transformación de energía: la energía potencial del contenedor pasa a energía cinética y una parte se disipa; define el sistema y compara la fuerza en reposo y en movimiento"
+      ],
+      "niveles": {
+        "0": "Sin gráfica ni interpretación de la pendiente.",
+        "2": "Gráfica o cálculos con fallas (velocidad final tomada como d/t, sin ajuste, pendiente sin interpretar, sin el error con 40 g) o explicaciones genéricas.",
+        "4": "Cálculos, incertidumbres, gráfica y ajuste correctos; interpreta la pendiente como la distancia recorrida, compara ΔK con el trabajo y explica la diferencia y la transformación de energía con su montaje."
+      }
+    }
+  ],
+  "etiquetas": [
+    {
+      "id": "montaje_ok",
+      "criterio": "diseno",
+      "signo": "+",
+      "texto": "Pista nivelada y montaje correcto a la primera"
+    },
+    {
+      "id": "pista_sin_nivelar",
+      "criterio": "diseno",
+      "signo": "-",
+      "texto": "Pista sin nivelar"
+    },
+    {
+      "id": "hilo_mal",
+      "criterio": "diseno",
+      "signo": "-",
+      "texto": "Hilo fuera de la polea o contenedor que no cuelga libremente"
+    },
+    {
+      "id": "sensor_sin_configurar",
+      "criterio": "diseno",
+      "signo": "-",
+      "texto": "measureAPP sin configurar (canal F, 100 Hz, promedio móvil 10)"
+    },
+    {
+      "id": "no_desde_reposo",
+      "criterio": "diseno",
+      "signo": "-",
+      "texto": "No suelta el DigiCart desde el reposo en la posición de inicio"
+    },
+    {
+      "id": "tabla_ok",
+      "criterio": "datos",
+      "signo": "+",
+      "texto": "Tabla 5.1 completa, con unidades e incertidumbres"
+    },
+    {
+      "id": "sin_restar_cero",
+      "criterio": "datos",
+      "signo": "-",
+      "texto": "No resta la fuerza medida sin tensión"
+    },
+    {
+      "id": "fuerza_fuera_del_tramo",
+      "criterio": "datos",
+      "signo": "-",
+      "texto": "Promedia la fuerza fuera del tramo del movimiento"
+    },
+    {
+      "id": "sin_masas",
+      "criterio": "datos",
+      "signo": "-",
+      "texto": "No mide la masa del DigiCart o la del contenedor con sus masas"
+    },
+    {
+      "id": "pocos_ensayos",
+      "criterio": "datos",
+      "signo": "-",
+      "texto": "Menos de 5 ensayos por masa"
+    },
+    {
+      "id": "un_solo_integrante",
+      "criterio": "datos",
+      "signo": "-",
+      "texto": "Solo un integrante trabaja"
+    },
+    {
+      "id": "ajuste_ok",
+      "criterio": "analisis",
+      "signo": "+",
+      "texto": "Gráfica ΔK vs F con ajuste y pendiente bien interpretada"
+    },
+    {
+      "id": "velocidad_media",
+      "criterio": "analisis",
+      "signo": "-",
+      "texto": "Toma la velocidad media (d/t) como velocidad final"
+    },
+    {
+      "id": "masa_equivocada",
+      "criterio": "analisis",
+      "signo": "-",
+      "texto": "Calcula ΔK con una masa que no es la del DigiCart"
+    },
+    {
+      "id": "pendiente_mal",
+      "criterio": "analisis",
+      "signo": "-",
+      "texto": "No interpreta la pendiente como la distancia recorrida"
+    },
+    {
+      "id": "sin_comparar_trabajo",
+      "criterio": "analisis",
+      "signo": "-",
+      "texto": "No compara ΔK con el trabajo F·d ni calcula el error"
+    },
+    {
+      "id": "sin_incertidumbre",
+      "criterio": "analisis",
+      "signo": "-",
+      "texto": "Tiempos, fuerzas o energías sin incertidumbre"
+    },
+    {
+      "id": "fuentes_genericas",
+      "criterio": "analisis",
+      "signo": "-",
+      "texto": "Fuentes de error genéricas, sin relación con el montaje"
+    },
+    {
+      "id": "memorizado",
+      "criterio": "analisis",
+      "signo": "-",
+      "texto": "Respuesta memorizada, sin conexión con sus datos"
+    }
+  ],
+  "preguntas_discusion": [
+    "¿Quién hace trabajo sobre el DigiCart? ¿Por qué el peso y la normal no lo hacen?",
+    "¿Qué representa la pendiente de la gráfica ΔK vs F? ¿Y la ordenada en el origen?",
+    "¿La variación de energía cinética es igual al trabajo F·d? ¿Qué parte del montaje explica la diferencia?",
+    "¿El sensor mide la misma fuerza con el DigiCart sostenido que en movimiento? ¿Por qué?",
+    "¿Por qué hay que restar la lectura del sensor sin tensión?",
+    "¿De dónde sale la energía cinética del DigiCart? ¿Qué elementos forman el sistema?"
+  ],
+  "preguntas_control": [
+    "¿Qué es el trabajo de una fuerza constante? (W = F·d·cos θ: el producto de la fuerza por el desplazamiento y el coseno del ángulo entre ellos)",
+    "¿En qué unidad se mide el trabajo y a qué equivale? (en joules: 1 J = 1 N·m = 1 kg·m²/s²)",
+    "¿Qué es la energía cinética? (la energía asociada al movimiento: K = ½mv²)",
+    "Enuncie el teorema trabajo–energía cinética. (el trabajo neto sobre un cuerpo es igual a su variación de energía cinética: W_neto = ΔK)",
+    "¿Cuándo una fuerza hace trabajo nulo? (cuando es perpendicular al desplazamiento o cuando no hay desplazamiento)",
+    "¿Cuándo el trabajo de una fuerza es negativo? (cuando tiene una componente opuesta al desplazamiento, como la fricción)",
+    "¿Quién hace trabajo sobre el DigiCart en esta práctica? (la tensión del hilo; el peso y la normal son perpendiculares al desplazamiento)",
+    "¿Cómo obtienen la velocidad final del DigiCart si sale del reposo y recorre d en un tiempo t? (con fuerza constante, la velocidad media d/t es la mitad de la final: v = 2d/t)",
+    "¿Por qué se resta la fuerza medida sin tensión? (para corregir el cero del sensor)",
+    "¿Qué representa la pendiente de la gráfica ΔK vs F? (la distancia recorrida, porque ΔK = W = F·d)",
+    "¿La tensión del hilo es igual al peso del contenedor mientras el sistema se mueve? (no: es menor, T = m(g − a); solo con el sistema en reposo vale mg)",
+    "¿Qué energía tiene el contenedor antes de soltarlo y en qué se transforma? (energía potencial gravitatoria; pasa a energía cinética del DigiCart y del contenedor, y una parte se disipa)",
+    "¿Qué es una fuerza disipativa? Dé un ejemplo del experimento. (una fuerza que convierte energía mecánica en térmica, como la fricción en las ruedas y en la polea)",
+    "Si se duplica la fuerza sobre el DigiCart y la distancia es la misma, ¿qué pasa con su energía cinética final? (se duplica, porque el trabajo se duplica)",
+    "¿Para qué se nivela la pista? (para que el peso no tenga componente a lo largo de la pista y no haga trabajo)"
+  ],
+  "conceptos_control": [
+    {
+      "id": "trabajo",
+      "texto": "Trabajo de una fuerza constante"
+    },
+    {
+      "id": "unidades",
+      "texto": "Unidades de trabajo y energía"
+    },
+    {
+      "id": "energia_cinetica",
+      "texto": "Energía cinética"
+    },
+    {
+      "id": "teorema",
+      "texto": "Teorema trabajo–energía cinética"
+    },
+    {
+      "id": "velocidad_final",
+      "texto": "Velocidad final a partir del tiempo"
+    },
+    {
+      "id": "pendiente",
+      "texto": "Pendiente de ΔK vs F"
+    },
+    {
+      "id": "tension",
+      "texto": "Tensión del hilo en reposo y en movimiento"
+    },
+    {
+      "id": "transformacion",
+      "texto": "Transformación de energía y fuerzas disipativas"
+    }
+  ],
+  "feedback": {
+    "etiquetas": {
+      "montaje_ok": {
+        "mejor": "Nivelaron la pista y armaron el montaje correctamente a la primera."
+      },
+      "pista_sin_nivelar": {
+        "mejorar": "La pista no quedó nivelada.",
+        "sugerencia": "Usen el nivelador antes de medir: si la pista se inclina, el peso del DigiCart también hace trabajo y no está en su cálculo.",
+        "reforzar": "Nivelar la pista para que solo la tensión del hilo haga trabajo."
+      },
+      "hilo_mal": {
+        "mejorar": "El hilo no pasaba por la polea o el contenedor no colgaba libremente.",
+        "sugerencia": "Antes de cada ensayo comprueben que el hilo pase por la polea y que el contenedor cuelgue sin tocar la mesa ni el suelo.",
+        "reforzar": "Hilo por la polea y contenedor colgando libre."
+      },
+      "sensor_sin_configurar": {
+        "mejorar": "measureAPP no estaba configurada como pide la guía.",
+        "sugerencia": "Seleccionen solo el canal F [N], con una tasa de muestreo de 100 Hz y un promedio móvil de 10, antes de empezar a medir.",
+        "reforzar": "Configuración del sensor de fuerza en measureAPP."
+      },
+      "no_desde_reposo": {
+        "mejorar": "No soltaron el DigiCart desde el reposo en la posición de inicio.",
+        "sugerencia": "Suelten el carro sin empujarlo: v = 2d/t y ΔK = ½mv² suponen que parte del reposo.",
+        "reforzar": "Salida desde el reposo."
+      },
+      "tabla_ok": {
+        "mejor": "Registraron la Tabla 5.1 completa, con unidades e incertidumbres."
+      },
+      "sin_restar_cero": {
+        "mejorar": "No restaron la fuerza que marca el sensor sin tensión.",
+        "sugerencia": "Midan unos segundos con el hilo flojo y resten ese valor a la fuerza promedio del recorrido: así corrigen el cero del sensor.",
+        "reforzar": "Corregir el cero del sensor de fuerza."
+      },
+      "fuerza_fuera_del_tramo": {
+        "mejorar": "Promediaron la fuerza fuera del tramo del movimiento.",
+        "sugerencia": "En la gráfica de measureAPP ubiquen dónde empieza y dónde termina el recorrido, y coloquen la línea horizontal solo en ese tramo.",
+        "reforzar": "Elegir el tramo del movimiento en la gráfica de fuerza."
+      },
+      "sin_masas": {
+        "mejorar": "Faltó medir la masa del DigiCart o la del contenedor con sus masas.",
+        "sugerencia": "Pesen el DigiCart con el tornillo de latón y el contenedor con tapa en cada configuración: sin esas masas no pueden calcular ΔK.",
+        "reforzar": "Medir las masas que entran en el cálculo."
+      },
+      "pocos_ensayos": {
+        "mejorar": "Hicieron menos de 5 ensayos por masa.",
+        "sugerencia": "Repitan 5 veces cada masa: con más datos el promedio es más confiable y pueden estimar la incertidumbre.",
+        "reforzar": "Repetir las mediciones para reducir el error aleatorio."
+      },
+      "un_solo_integrante": {
+        "mejorar": "El trabajo recayó en un solo integrante.",
+        "sugerencia": "Repartan los roles (soltar el carro, cronometrar, manejar measureAPP, anotar) y túrnenlos entre masas.",
+        "reforzar": "Reparto de roles dentro del grupo."
+      },
+      "ajuste_ok": {
+        "mejor": "Graficaron ΔK vs F, ajustaron una recta e interpretaron bien la pendiente."
+      },
+      "velocidad_media": {
+        "mejorar": "Usaron la velocidad media como velocidad final.",
+        "sugerencia": "El carro parte del reposo y acelera: d/t es la velocidad media, la mitad de la final. Usen v = 2d/t.",
+        "reforzar": "Velocidad final en un movimiento que parte del reposo."
+      },
+      "masa_equivocada": {
+        "mejorar": "Calcularon ΔK con una masa que no es la del DigiCart.",
+        "sugerencia": "El sensor mide la fuerza sobre el DigiCart: el trabajo F·d se compara con la energía cinética del DigiCart (con su tornillo), no con la del contenedor ni la del sistema.",
+        "reforzar": "Qué cuerpo recibe el trabajo que mide el sensor."
+      },
+      "pendiente_mal": {
+        "mejorar": "No interpretaron la pendiente de ΔK vs F.",
+        "sugerencia": "Si ΔK = F·d, la pendiente de la recta es la distancia recorrida: compárenla con los 90 cm.",
+        "reforzar": "La pendiente de ΔK vs F es la distancia recorrida."
+      },
+      "sin_comparar_trabajo": {
+        "mejorar": "No compararon ΔK con el trabajo realizado.",
+        "sugerencia": "Calculen W = F·d y el error frente a ΔK con 40 g en el contenedor, y expliquen la diferencia con su montaje.",
+        "reforzar": "Comparar el trabajo con la variación de energía cinética."
+      },
+      "sin_incertidumbre": {
+        "sugerencia": "Acompañen los promedios de tiempo y fuerza, y la energía cinética, con su incertidumbre: la de ΔK sale de la del tiempo y la de la masa.",
+        "reforzar": "Incertidumbre del tiempo, la fuerza y la energía."
+      },
+      "fuentes_genericas": {
+        "mejorar": "Las fuentes de error fueron genéricas.",
+        "sugerencia": "Relacionen cada fuente con su montaje: fricción en las ruedas y la polea, tiempo de reacción al cronometrar, tramo elegido en la gráfica de fuerza.",
+        "reforzar": "Fuentes de error propias del experimento."
+      },
+      "memorizado": {
+        "mejorar": "La respuesta parece memorizada y no se apoya en sus datos.",
+        "sugerencia": "Usen sus propios valores de F, t y ΔK para justificar cada conclusión.",
+        "reforzar": "Conclusiones apoyadas en los datos."
+      }
+    }
+  }
+}

@@ -1,0 +1,238 @@
+{
+  "id": "T5",
+  "codigo": "T5",
+  "fuente": "Guía T05 «Energía - Trabajo» (aula virtual, curso general, Tema 5), igual para Clásica y SQI; evaluación integral del T1 (Lineamientos profesores §19); preguntas del control propuestas el 8-dic-2026, pendientes de revisión",
+  "tipo": "taller",
+  "metodologia": [
+    "TRAD",
+    "SQI"
+  ],
+  "bimestre": 2,
+  "pesos": {
+    "asistencia_permanencia": 0.5,
+    "evaluacion_integral": 0.5
+  },
+  "asistencia_permanencia": {
+    "unidad": "estudiante",
+    "fuente": "pase_final_por_grupo",
+    "se_retiro_antes": 0.5
+  },
+  "evaluacion_integral": {
+    "unidad": "grupo",
+    "escala": [
+      0,
+      1,
+      2
+    ],
+    "descripcion": "Preguntas u observaciones del docente, ejecución de las actividades y tareas. No exige que el grupo termine el taller.",
+    "incluye": [
+      "preguntas_y_observaciones_del_docente",
+      "ejecucion",
+      "tareas"
+    ],
+    "exige_terminar_taller": false
+  },
+  "individual": {
+    "TRAD": [
+      "trabajo_preparatorio",
+      "control_oral"
+    ],
+    "SQI": [
+      "control_oral_sin_nota"
+    ]
+  },
+  "retro_practica_anterior": true,
+  "cierre": [
+    "trabajo_firmado"
+  ],
+  "tareas": [
+    {
+      "id": "signo_trabajo",
+      "texto": "I.A: dirección de la fuerza de la mano según el signo de su trabajo (positivo o negativo) y si el bloque acelera o frena"
+    },
+    {
+      "id": "dos_manos",
+      "texto": "I.B: diagramas de cuerpo libre con dos manos (W_H1 > 0, W_H2 < 0) y signo de W_H1 + W_H2 en los cuatro casos"
+    },
+    {
+      "id": "fuerza_inclinada",
+      "texto": "I.C: trabajo de una fuerza inclinada (W = F·d·cos θ) y dirección de una fuerza que hace trabajo cero"
+    },
+    {
+      "id": "generalizar",
+      "texto": "I.D: cómo cambia la rapidez si el trabajo neto es positivo, negativo o cero, y su relación con W_neto = ΔK"
+    },
+    {
+      "id": "deslizadores",
+      "texto": "II.A y II.B: deslizadores con la misma fuerza (distancia 2d, masas distintas, fuerza adicional de una cuerda)"
+    },
+    {
+      "id": "resorte",
+      "texto": "II.C: bloque con resorte: deformación en R, diagramas en R y en L, signo del trabajo neto y cambio de rapidez"
+    }
+  ],
+  "preguntas_discusion": [
+    "Si el bloque se mueve a la izquierda y el trabajo de la mano es positivo, ¿hacia dónde empuja la mano? ¿Y si es negativo?",
+    "En los casos con dos manos, ¿cómo saben el signo de W_H1 + W_H2 sin conocer el valor de las fuerzas?",
+    "¿Por qué una fuerza inclinada hace menos trabajo que una horizontal de la misma magnitud?",
+    "Si un deslizador recorre el doble de distancia con la misma fuerza, ¿por qué su rapidez no se duplica?",
+    "¿Cómo puede un deslizador más pesado terminar con la misma energía cinética que uno más liviano?",
+    "En el resorte, ¿por qué el bloque acelera al pasar por R y frena al pasar por L, si en los dos casos se mueve a la izquierda?"
+  ],
+  "preguntas_control": [
+    "¿Qué es el trabajo de una fuerza constante? (W = F·d·cos θ, con θ el ángulo entre la fuerza y el desplazamiento)",
+    "¿Cuándo el trabajo de una fuerza es positivo, negativo o cero? (positivo si tiene una componente a favor del desplazamiento, negativo si en contra y cero si es perpendicular)",
+    "¿Qué es el trabajo neto? (la suma de los trabajos de todas las fuerzas, igual al trabajo de la fuerza neta)",
+    "Enuncie el teorema trabajo–energía. (el trabajo neto es igual a la variación de energía cinética: W_neto = ΔK = K_final − K_inicial)",
+    "Si el trabajo neto sobre un cuerpo es negativo, ¿qué pasa con su rapidez? (disminuye)",
+    "Un bloque se mueve con rapidez constante, ¿cuánto vale el trabajo neto sobre él? (cero, porque su energía cinética no cambia)",
+    "Si la mano empuja con la misma fuerza pero inclinada un ángulo θ por debajo de la horizontal, ¿cambia su trabajo? (sí, disminuye: solo la componente F cos θ, paralela al desplazamiento, hace trabajo)",
+    "¿Qué fuerzas no hacen trabajo sobre un bloque que se desliza sobre una mesa horizontal? (el peso y la normal, porque son perpendiculares al desplazamiento)",
+    "Con la misma fuerza, si la distancia se duplica, ¿qué pasa con la rapidez de un cuerpo que sale del reposo? (aumenta √2 veces: el trabajo y K se duplican, y K depende de v²)",
+    "Dos cuerpos de masas distintas reciben el mismo trabajo desde el reposo, ¿cuál tiene más energía cinética? (ninguno: tienen la misma; el más liviano va más rápido)",
+    "¿Qué unidades tiene la energía cinética? (joules: 1 J = 1 kg·m²/s²)",
+    "¿La energía cinética puede ser negativa? (no: K = ½mv² nunca es negativa; lo que puede ser negativo es su variación)",
+    "¿Hacia dónde apunta la fuerza de un resorte deformado? (hacia la posición de equilibrio: se opone a la deformación)",
+    "¿Cuánto vale la fuerza del resorte en la posición de equilibrio? (cero)",
+    "¿La fuerza neta tiene siempre la dirección de la velocidad? (no: tiene la dirección de la aceleración; si apunta contra la velocidad, el cuerpo frena)",
+    "Un bloque unido a un resorte se aleja del equilibrio, ¿su rapidez aumenta o disminuye? (disminuye: la fuerza del resorte apunta contra el desplazamiento y hace trabajo negativo)"
+  ],
+  "conceptos_control": [
+    {
+      "id": "trabajo",
+      "texto": "Trabajo y su signo"
+    },
+    {
+      "id": "fuerza_inclinada",
+      "texto": "Trabajo de una fuerza inclinada (F·d·cos θ)"
+    },
+    {
+      "id": "trabajo_neto",
+      "texto": "Trabajo neto"
+    },
+    {
+      "id": "teorema",
+      "texto": "Teorema trabajo–energía"
+    },
+    {
+      "id": "rapidez",
+      "texto": "Cambio de rapidez según el trabajo neto"
+    },
+    {
+      "id": "masa_distancia",
+      "texto": "Energía cinética, masa y distancia"
+    },
+    {
+      "id": "resorte",
+      "texto": "Fuerza del resorte y equilibrio"
+    },
+    {
+      "id": "fuerza_aceleracion",
+      "texto": "Fuerza neta, aceleración y velocidad"
+    }
+  ],
+  "etiquetas": [
+    {
+      "id": "dcl_ok",
+      "signo": "+",
+      "texto": "Diagramas de cuerpo libre completos, con la fuerza neta en la dirección de la aceleración"
+    },
+    {
+      "id": "signo_por_angulo",
+      "signo": "+",
+      "texto": "Decide el signo del trabajo por el ángulo entre la fuerza y el desplazamiento"
+    },
+    {
+      "id": "usa_teorema",
+      "signo": "+",
+      "texto": "Justifica los cambios de rapidez con el teorema trabajo–energía"
+    },
+    {
+      "id": "signo_por_movimiento",
+      "signo": "-",
+      "texto": "Decide el signo del trabajo por la dirección del movimiento, sin mirar la fuerza"
+    },
+    {
+      "id": "fuerza_con_velocidad",
+      "signo": "-",
+      "texto": "Dibuja la fuerza neta siempre en la dirección de la velocidad"
+    },
+    {
+      "id": "rapidez_doble",
+      "signo": "-",
+      "texto": "Concluye que la rapidez se duplica al duplicar la distancia"
+    },
+    {
+      "id": "masa_cambia_k",
+      "signo": "-",
+      "texto": "Concluye que, con el mismo trabajo, la masa cambia la energía cinética final"
+    },
+    {
+      "id": "trabajo_de_una_fuerza",
+      "signo": "-",
+      "texto": "Usa el trabajo de una sola fuerza en lugar del trabajo neto"
+    }
+  ],
+  "feedback": {
+    "partes": {
+      "integral": {
+        "sugerencia": {
+          "TRAD": "Completen las tareas pendientes del taller y revisen el teorema trabajo–energía con un ejemplo propio.",
+          "SQI": "¿Qué resultado del taller les sorprendió? Tráiganlo a la próxima sesión con una explicación basada en el teorema trabajo–energía."
+        },
+        "reforzar": "Tareas y preguntas del taller de trabajo y energía."
+      }
+    },
+    "etiquetas": {
+      "dcl_ok": {
+        "mejor": "Hicieron diagramas de cuerpo libre completos, con la fuerza neta en la dirección de la aceleración."
+      },
+      "signo_por_angulo": {
+        "mejor": "Decidieron el signo del trabajo por el ángulo entre la fuerza y el desplazamiento."
+      },
+      "usa_teorema": {
+        "mejor": "Justificaron los cambios de rapidez con el teorema trabajo–energía."
+      },
+      "signo_por_movimiento": {
+        "mejorar": "Decidieron el signo del trabajo solo por la dirección del movimiento.",
+        "sugerencia": {
+          "TRAD": "El signo de W = F·d·cos θ depende del ángulo entre la fuerza y el desplazamiento: si apuntan en sentidos contrarios, el trabajo es negativo aunque el cuerpo se mueva.",
+          "SQI": "Si el bloque se mueve a la izquierda y la mano empuja a la derecha, ¿la mano lo ayuda a moverse o lo frena? ¿Qué signo le corresponde a su trabajo?"
+        },
+        "reforzar": "Signo del trabajo según el ángulo entre fuerza y desplazamiento."
+      },
+      "fuerza_con_velocidad": {
+        "mejorar": "Dibujaron la fuerza neta siempre en la dirección de la velocidad.",
+        "sugerencia": {
+          "TRAD": "La fuerza neta tiene la dirección de la aceleración, no la de la velocidad: en L el bloque va a la izquierda pero el resorte lo jala a la derecha, y por eso frena.",
+          "SQI": "Si la fuerza neta apuntara siempre hacia donde se mueve el cuerpo, ¿podría frenar alguna vez? ¿Qué pasa en el punto L?"
+        },
+        "reforzar": "Fuerza neta, aceleración y velocidad."
+      },
+      "rapidez_doble": {
+        "mejorar": "Concluyeron que la rapidez se duplica al duplicar la distancia.",
+        "sugerencia": {
+          "TRAD": "Con la misma fuerza, el doble de distancia duplica el trabajo y la energía cinética; como K = ½mv², la rapidez aumenta √2 veces.",
+          "SQI": "Si K se duplica, ¿cuánto tiene que cambiar v para que ½mv² se duplique?"
+        },
+        "reforzar": "Relación entre energía cinética y rapidez."
+      },
+      "masa_cambia_k": {
+        "mejorar": "Concluyeron que la masa cambia la energía cinética final aunque el trabajo sea el mismo.",
+        "sugerencia": {
+          "TRAD": "Con la misma fuerza y la misma distancia el trabajo es el mismo y, por el teorema, también ΔK: la masa solo cambia la rapidez final.",
+          "SQI": "Según el teorema trabajo–energía, ¿de qué depende ΔK? ¿Aparece la masa en el trabajo que hizo la cuerda?"
+        },
+        "reforzar": "El mismo trabajo produce la misma variación de energía cinética."
+      },
+      "trabajo_de_una_fuerza": {
+        "mejorar": "Usaron el trabajo de una sola fuerza en lugar del trabajo neto.",
+        "sugerencia": {
+          "TRAD": "La variación de energía cinética depende del trabajo de todas las fuerzas: con la cuerda que tira hacia atrás, el trabajo neto sobre el deslizador 2 es menor.",
+          "SQI": "¿Qué otras fuerzas hacen trabajo sobre el deslizador 2 además de la mano? ¿Cómo cambia eso su energía cinética?"
+        },
+        "reforzar": "Trabajo neto y teorema trabajo–energía."
+      }
+    }
+  }
+}

@@ -1,0 +1,286 @@
+{
+  "id": "P5-SQI",
+  "codigo": "P5",
+  "fuente": "Guía «Comprobación y ampliación de modelos» publicada otra vez como P05_SQI (la misma de la P4): segunda sesión, en la que se prueba el sistema o supuesto propuesto en la P4 y planificado en el TC4; aspectos de la Tabla 6 del reglamento SQI (sqi/aspectos-por-practica.json); los cinco criterios de la guía van como indicadores; preguntas del control propuestas el 8-dic-2026, pendientes de revisión",
+  "tipo": "practica",
+  "metodologia": "SQI",
+  "bimestre": 2,
+  "unidad_calificacion": "grupo",
+  "individual": [
+    "control_oral_sin_nota"
+  ],
+  "asistencia": "pase_final_por_grupo",
+  "cierre": [
+    "trabajo_firmado"
+  ],
+  "penalizacion_total": "equipo_no_ordenado",
+  "aspectos_aplicables": [
+    "resp_pred_plan",
+    "ejec_registro",
+    "analisis",
+    "comunicacion"
+  ],
+  "indicadores": {
+    "resp_pred_plan": [
+      "Retoma el sistema o supuesto propuesto en la P4 y planificado en el TC4 (o lo ajusta, diciendo por qué) y lo plantea como una pregunta comprobable",
+      "Variables: decide qué medir y qué controlar en el sistema nuevo (disposición de los resortes u objeto elástico, x₀, dirección del estiramiento) y lo justifica",
+      "Predicción: cuándo espera que la ley de Hooke sea un modelo adecuado y cuándo no, y cómo lo sabrá",
+      "Recolección de datos: planifica el rango, el paso y las repeticiones, respetando el límite de estiramiento que indica el instructor"
+    ],
+    "ejec_registro": [
+      "Prueba el sistema o el supuesto propuesto: registra x₀, la elongación y la fuerza con unidades e incertidumbres",
+      "Cambia una variable a la vez y anota las condiciones de cada serie (resortes, disposición, estirar o relajar)",
+      "Reflexión: grafica a medida que mide y mejora el método sobre la marcha, justificando el cambio con datos",
+      "Anota en el cuaderno los cambios del método y por qué los hizo"
+    ],
+    "analisis": [
+      "Ajusta el modelo a sus datos y obtiene k (o los parámetros del modelo ampliado) con su incertidumbre",
+      "Interpretación: juzga si la ley de Hooke describe el sistema nuevo con los residuos y las incertidumbres, y considera más de una interpretación razonable",
+      "Si el modelo falla, propone una modificación o un rango de validez y la pone a prueba con sus datos",
+      "Compara con el resorte simple de la P4 y con la predicción del TC4"
+    ],
+    "comunicacion": [
+      "Presentación: la pregunta de investigación está motivada por los resultados de la P4 y los extiende",
+      "Las conclusiones coinciden con la pregunta y con los datos, aunque la pregunta haya cambiado durante la investigación",
+      "Evidencia de participación de todos los integrantes"
+    ]
+  },
+  "etiquetas": [
+    {
+      "id": "pregunta_desde_p4",
+      "aspecto": "resp_pred_plan",
+      "signo": "+",
+      "texto": "Pregunta motivada por los resultados de la P4 y comprobable"
+    },
+    {
+      "id": "pregunta_no_comprobable",
+      "aspecto": "resp_pred_plan",
+      "signo": "-",
+      "texto": "La pregunta no se puede responder con sus mediciones"
+    },
+    {
+      "id": "sin_prediccion",
+      "aspecto": "resp_pred_plan",
+      "signo": "-",
+      "texto": "No dice qué espera ni cómo sabrá si la ley de Hooke deja de valer"
+    },
+    {
+      "id": "sin_control_variables",
+      "aspecto": "resp_pred_plan",
+      "signo": "-",
+      "texto": "No dice qué variables controla en el sistema nuevo"
+    },
+    {
+      "id": "plan_sin_rango",
+      "aspecto": "resp_pred_plan",
+      "signo": "-",
+      "texto": "No planifica el rango, el paso ni las repeticiones"
+    },
+    {
+      "id": "registro_completo",
+      "aspecto": "ejec_registro",
+      "signo": "+",
+      "texto": "Registro completo, con condiciones, unidades e incertidumbres"
+    },
+    {
+      "id": "varias_variables",
+      "aspecto": "ejec_registro",
+      "signo": "-",
+      "texto": "Cambia varias cosas a la vez entre series"
+    },
+    {
+      "id": "sin_incertidumbre",
+      "aspecto": "ejec_registro",
+      "signo": "-",
+      "texto": "Fuerzas o elongaciones sin incertidumbre"
+    },
+    {
+      "id": "mejora_sobre_marcha",
+      "aspecto": "ejec_registro",
+      "signo": "+",
+      "texto": "Grafica mientras mide y mejora el método con datos"
+    },
+    {
+      "id": "sin_grafica_en_vivo",
+      "aspecto": "ejec_registro",
+      "signo": "-",
+      "texto": "Grafica solo al final, sin revisar los datos mientras mide"
+    },
+    {
+      "id": "residuos_vs_incertidumbre",
+      "aspecto": "analisis",
+      "signo": "+",
+      "texto": "Juzga el modelo con los residuos frente a las incertidumbres"
+    },
+    {
+      "id": "modelo_ampliado",
+      "aspecto": "analisis",
+      "signo": "+",
+      "texto": "Propone y prueba una modificación o un rango de validez del modelo"
+    },
+    {
+      "id": "solo_pendiente",
+      "aspecto": "analisis",
+      "signo": "-",
+      "texto": "Solo calcula la pendiente, sin juzgar si el modelo describe los datos"
+    },
+    {
+      "id": "sin_comparar_p4",
+      "aspecto": "analisis",
+      "signo": "-",
+      "texto": "No compara con el resorte de la P4 ni con su predicción"
+    },
+    {
+      "id": "concluye_sin_datos",
+      "aspecto": "analisis",
+      "signo": "-",
+      "texto": "Concluye lo que esperaba, sin apoyarse en sus datos"
+    },
+    {
+      "id": "conclusiones_coherentes",
+      "aspecto": "comunicacion",
+      "signo": "+",
+      "texto": "Conclusiones que responden su pregunta con sus datos"
+    },
+    {
+      "id": "sin_participacion",
+      "aspecto": "comunicacion",
+      "signo": "-",
+      "texto": "No hay evidencia de participación de todos"
+    }
+  ],
+  "preguntas_discusion": [
+    "¿Qué sistema o supuesto probaron y qué resultado de la P4 los llevó a elegirlo?",
+    "¿Se cumplió la predicción que hicieron en el TC4? ¿Qué dato lo muestra?",
+    "¿En qué rango la ley de Hooke describe su sistema y cómo lo decidieron con los residuos?",
+    "¿Qué cambiaron del método mientras medían y qué dato los llevó a cambiarlo?",
+    "Si tuvieran otra sesión, ¿qué pregunta probarían ahora?"
+  ],
+  "preguntas_control": [
+    "¿Qué sistema o supuesto de la ley de Hooke probaron hoy y por qué lo eligieron? (respuesta abierta: debe salir de sus resultados de la P4 o de su TC4)",
+    "¿Qué predijeron en el TC4 y se cumplió? (respuesta abierta: deben citar un dato que lo muestre, con su incertidumbre)",
+    "Dos resortes iguales de constante k en serie, ¿cuánto se estira el sistema con una fuerza F? (el doble que uno solo, 2F/k: la constante equivalente es k/2)",
+    "Y en paralelo, ¿cuánto se estira? (la mitad, F/2k: cada resorte soporta F/2 y la constante equivalente es 2k)",
+    "¿Cómo reconocen en sus datos que la ley de Hooke deja de valer? (los residuos del ajuste lineal superan las incertidumbres y muestran un patrón a partir de cierta elongación)",
+    "¿Qué es el rango de validez de un modelo? (el intervalo de condiciones, por ejemplo de elongaciones, en el que el modelo describe los datos dentro de su incertidumbre)",
+    "Si su objeto elástico no cumple la ley de Hooke, ¿cómo podrían modificar el modelo? (limitar su rango de validez o agregar un término, por ejemplo F = k₁Δx + k₂Δx², y comprobarlo con los residuos)",
+    "¿Qué es la histéresis y cómo la detectan? (que la fuerza al estirar y al relajar no coincide en las mismas posiciones; se ve al comparar las dos series con sus incertidumbres)",
+    "¿Qué le pasa a un resorte que se estira más allá de su límite elástico? (queda deformado de forma permanente: cambian su longitud natural y su constante)",
+    "Para decir que dos sistemas tienen constantes distintas, ¿qué necesitan además de los valores? (sus incertidumbres: la diferencia debe ser grande frente a ellas)",
+    "¿Por qué conviene cambiar una sola variable a la vez? (para poder atribuir el cambio en los resultados a esa variable)",
+    "¿Cómo deciden dónde tomar más datos? (graficando mientras miden: más puntos donde el comportamiento cambia y más repeticiones donde la incertidumbre es grande)",
+    "Si sus datos no apoyan su predicción, ¿el experimento fracasó? (no: es un resultado; deben explicar qué muestra y qué probarían después)",
+    "¿Qué significa que una conclusión se derive de los datos? (que cada afirmación se apoya en un resultado medido, con su incertidumbre, y no en lo que se esperaba)"
+  ],
+  "conceptos_control": [
+    {
+      "id": "pregunta_prediccion",
+      "texto": "Pregunta de investigación y predicción"
+    },
+    {
+      "id": "serie_paralelo",
+      "texto": "Resortes en serie y en paralelo"
+    },
+    {
+      "id": "residuos_incertidumbre",
+      "texto": "Residuos frente a incertidumbres"
+    },
+    {
+      "id": "rango_validez",
+      "texto": "Rango de validez de la ley de Hooke"
+    },
+    {
+      "id": "ampliar_modelo",
+      "texto": "Modificar o ampliar un modelo"
+    },
+    {
+      "id": "carga_descarga",
+      "texto": "Estirar frente a relajar (histéresis)"
+    },
+    {
+      "id": "limite_elastico",
+      "texto": "Límite elástico"
+    },
+    {
+      "id": "comparar_resultados",
+      "texto": "Comparar resultados con sus incertidumbres"
+    }
+  ],
+  "feedback": {
+    "etiquetas": {
+      "pregunta_desde_p4": {
+        "mejor": "Plantearon una pregunta comprobable que sale de sus resultados de la P4."
+      },
+      "pregunta_no_comprobable": {
+        "mejorar": "La pregunta no se puede responder con sus mediciones.",
+        "sugerencia": "¿Qué medición concreta, con qué resultado, les diría que la respuesta es «sí» o «no»?",
+        "reforzar": "Plantear preguntas comprobables."
+      },
+      "sin_prediccion": {
+        "mejorar": "No escribieron qué esperaban ni cómo sabrían si la ley de Hooke deja de valer.",
+        "sugerencia": "Antes de medir, ¿qué gráfica esperan ver si el modelo funciona y cuál si no funciona?",
+        "reforzar": "Predecir antes de medir."
+      },
+      "sin_control_variables": {
+        "mejorar": "No dijeron qué variables controlaron en el sistema nuevo.",
+        "sugerencia": "Si entre dos series cambiara también x₀ o la dirección del estiramiento, ¿podrían saber qué produjo la diferencia?",
+        "reforzar": "Identificar y controlar las variables del experimento."
+      },
+      "plan_sin_rango": {
+        "mejorar": "El plan no dice el rango, el paso ni cuántas veces medir.",
+        "sugerencia": "¿Hasta qué elongación pueden estirar sin dañar el sistema y cuántos puntos necesitan para ver dónde deja de ser lineal?",
+        "reforzar": "Planificar el rango, el paso y las repeticiones."
+      },
+      "registro_completo": {
+        "mejor": "Su registro es completo: condiciones, unidades e incertidumbres."
+      },
+      "varias_variables": {
+        "mejorar": "Cambiaron varias cosas a la vez entre una serie y otra.",
+        "sugerencia": "Si una serie difiere de la anterior en dos cosas, ¿a cuál le atribuyen el cambio? ¿Qué serie les falta medir?",
+        "reforzar": "Cambiar una variable a la vez."
+      },
+      "sin_incertidumbre": {
+        "mejorar": "Las fuerzas o las elongaciones no tienen incertidumbre.",
+        "sugerencia": "Sin incertidumbres, ¿cómo deciden si un residuo es grande o si dos constantes son distintas?",
+        "reforzar": "Registrar la incertidumbre de cada medición."
+      },
+      "mejora_sobre_marcha": {
+        "mejor": "Graficaron mientras medían y mejoraron el método con sus datos."
+      },
+      "sin_grafica_en_vivo": {
+        "mejorar": "Graficaron solo al final.",
+        "sugerencia": "¿Qué habrían cambiado si hubieran visto la gráfica a la mitad de la medición?",
+        "reforzar": "Graficar mientras se mide."
+      },
+      "residuos_vs_incertidumbre": {
+        "mejor": "Juzgaron el modelo comparando los residuos con las incertidumbres."
+      },
+      "modelo_ampliado": {
+        "mejor": "Propusieron una modificación o un rango de validez del modelo y lo pusieron a prueba."
+      },
+      "solo_pendiente": {
+        "mejorar": "Calcularon la pendiente, pero no juzgaron si el modelo describe los datos.",
+        "sugerencia": "Una recta siempre tiene pendiente: ¿qué les dicen los residuos sobre si la recta es el modelo adecuado?",
+        "reforzar": "Usar los residuos para juzgar un modelo."
+      },
+      "sin_comparar_p4": {
+        "mejorar": "No compararon con el resorte de la P4 ni con su predicción del TC4.",
+        "sugerencia": "¿Qué cambió respecto al resorte solo de la P4? ¿Se cumplió lo que predijeron en el TC4?",
+        "reforzar": "Comparar con resultados y predicciones previas."
+      },
+      "concluye_sin_datos": {
+        "mejorar": "La conclusión repite lo que esperaban, sin apoyarse en sus datos.",
+        "sugerencia": "¿Qué dato de su cuaderno apoya cada afirmación? Si ninguno, ¿qué tendrían que medir?",
+        "reforzar": "Conclusiones que se derivan de los datos."
+      },
+      "conclusiones_coherentes": {
+        "mejor": "Sus conclusiones responden su pregunta con sus datos."
+      },
+      "sin_participacion": {
+        "mejorar": "No hay evidencia de participación de todos los integrantes.",
+        "sugerencia": "¿Qué parte del experimento hizo cada integrante? Repartan los roles y túrnenlos en la próxima práctica.",
+        "reforzar": "Participación de todo el grupo."
+      }
+    }
+  }
+}

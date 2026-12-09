@@ -1,7 +1,7 @@
 {
   "id": "TC4-SQI",
   "codigo": "TC4",
-  "fuente": "Lineamientos estudiantes SQI, Tabla 7",
+  "fuente": "Lineamientos estudiantes SQI, Tabla 7; coincide con la hoja «TC4_SQI Trabajo en Casa P4» del aula virtual (preguntas 1a–1e); etiquetas y feedback del 8-dic-2026",
   "tipo": "trabajo_casa",
   "metodologia": "SQI",
   "bimestre": 2,
@@ -88,5 +88,106 @@
       ]
     }
   ],
-  "etiquetas": []
+  "etiquetas": [
+    {
+      "id": "sistema_concreto",
+      "pregunta": "1a",
+      "signo": "+",
+      "texto": "Sistema elástico concreto con una pregunta comprobable"
+    },
+    {
+      "id": "pregunta_no_comprobable",
+      "pregunta": "1a",
+      "signo": "-",
+      "texto": "Pregunta que no se puede responder con mediciones en el laboratorio"
+    },
+    {
+      "id": "interes_generico",
+      "pregunta": "1b",
+      "signo": "-",
+      "texto": "Justificación genérica («es interesante»), sin relación con la ley de Hooke"
+    },
+    {
+      "id": "predicciones_argumentadas",
+      "pregunta": "1c",
+      "signo": "+",
+      "texto": "Predice cuándo vale y cuándo no la ley de Hooke con argumentos físicos"
+    },
+    {
+      "id": "prediccion_sin_limite",
+      "pregunta": "1d",
+      "signo": "-",
+      "texto": "No identifica cuándo la ley de Hooke dejaría de valer (rango, límite elástico, material)"
+    },
+    {
+      "id": "plan_realizable",
+      "pregunta": "1e",
+      "signo": "+",
+      "texto": "Plan realizable con mediciones, variables y criterio de decisión"
+    },
+    {
+      "id": "plan_sin_criterio",
+      "pregunta": "1e",
+      "signo": "-",
+      "texto": "No dice cómo decidirá si la ley de Hooke se cumple (residuos, incertidumbres)"
+    }
+  ],
+  "feedback": {
+    "partes": {
+      "1a": {
+        "mejorar": "La propuesta no deja claro qué sistema elástico van a probar ni qué pregunta (1a).",
+        "sugerencia": "¿Qué objeto concreto van a estirar y qué resultado medido respondería su pregunta?",
+        "reforzar": "Plantear un sistema y una pregunta comprobables."
+      },
+      "1b": {
+        "mejorar": "Faltó justificar por qué vale la pena probar ese sistema o esa pregunta (1b).",
+        "sugerencia": "¿Qué aprenderían sobre la ley de Hooke con ese sistema que no aprendieron con un solo resorte?"
+      },
+      "1c": {
+        "mejorar": "La predicción de cuándo la ley de Hooke sería adecuada está incompleta o sin argumento (1c).",
+        "sugerencia": "¿En qué rango de estiramiento esperan una relación lineal entre la fuerza y la elongación? ¿Por qué?",
+        "reforzar": "Predicciones argumentadas."
+      },
+      "1d": {
+        "mejorar": "La predicción de cuándo la ley de Hooke sería inapropiada está incompleta o sin argumento (1d).",
+        "sugerencia": "¿Qué le pasaría a su objeto si lo estiran demasiado? ¿Cómo se vería eso en una gráfica de fuerza frente a elongación?",
+        "reforzar": "Límites de validez de un modelo."
+      },
+      "1e": {
+        "mejorar": "El plan de comprobación está incompleto o no dice qué medirán (1e).",
+        "sugerencia": "¿Qué variables medirán y controlarán, en qué rango y con cuántas repeticiones? ¿Qué resultado les diría que el modelo falla?",
+        "reforzar": "Planificar una comprobación experimental."
+      }
+    },
+    "etiquetas": {
+      "sistema_concreto": {
+        "mejor": "Propusieron un sistema elástico concreto con una pregunta comprobable."
+      },
+      "pregunta_no_comprobable": {
+        "mejorar": "La pregunta no se puede responder con mediciones en el laboratorio.",
+        "sugerencia": "¿Qué tendrían que medir, y qué resultado esperarían, para responder su pregunta con datos?",
+        "reforzar": "Preguntas que se responden midiendo."
+      },
+      "interes_generico": {
+        "mejorar": "La justificación es genérica.",
+        "sugerencia": "¿Qué supuesto de la ley de Hooke pone a prueba su sistema? ¿Por qué podría no cumplirse?"
+      },
+      "predicciones_argumentadas": {
+        "mejor": "Predijeron cuándo vale y cuándo no la ley de Hooke con argumentos físicos."
+      },
+      "prediccion_sin_limite": {
+        "mejorar": "No identificaron cuándo la ley de Hooke dejaría de valer.",
+        "sugerencia": "¿Qué pasa con un resorte o una liga si los estiran mucho, o si los estiran y relajan? ¿Lo podrían ver en sus datos?",
+        "reforzar": "Rango de validez y límite elástico."
+      },
+      "plan_realizable": {
+        "mejor": "Su plan es realizable: dice qué medirán, qué controlarán y cómo decidirán."
+      },
+      "plan_sin_criterio": {
+        "mejorar": "El plan no dice cómo decidirán si la ley de Hooke se cumple.",
+        "sugerencia": "¿Qué tendrían que ver en los residuos de un ajuste lineal, comparados con sus incertidumbres, para decir que el modelo falla?",
+        "reforzar": "Criterio para juzgar un modelo con los datos."
+      }
+    }
+  }
 }
